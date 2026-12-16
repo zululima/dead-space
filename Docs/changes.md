@@ -1,0 +1,64 @@
+# What this fork changes
+
+Three settings on top of DeadSpace2008Fixes 1.8.1, tested on Linux under Proton with a DualSense
+on 2026-12-15 and 2026-12-16. Nothing has been tested on Windows yet. The addresses below are in
+the Steam build of `Dead Space.exe`.
+
+## `ConsoleFrameRate`: 30 FPS
+
+- The Xbox 360 version runs at 30 FPS [1]. The game scales each frame's stick turn by the frame
+  time, capped at one 60 Hz frame (the comment in the mod's `MouseLook.cpp`), so above 30 FPS a
+  held stick turns faster. PCGamingWiki also says controller sensitivity is higher above 30 FPS
+  [2]. The mod's own `SafeFPSCap` is fixed at 60.
+- Before the game makes its window, the mod reads the main screen's refresh rate and caps at that
+  rate divided by the largest whole number that keeps the cap at or above 30: 30 at 60 and 120 Hz,
+  29.97 at 59.94 and 119.88 Hz.
+- When no whole fraction lands within 0.5 FPS of 30, such as at 144 Hz, it switches the screen at
+  the same size to the mode whose refresh rate is the multiple of 30 closest to 120, and back when
+  the game quits, from its hooks on `ExitProcess` and `TerminateProcess`. The switch leaves the
+  rate saved in Windows' settings alone [3]. If the switch fails, it caps at the fraction alone,
+  such as 36 at 144 Hz.
+- In exclusive fullscreen the game sets its own refresh rate, so the mod checks the rate once a
+  second and caps at its fraction, with no switch.
+- The wait between frames runs with Windows' timer at 1 ms (`timeBeginPeriod(1)`), since its
+  default 15.6 ms step is about half a frame at 30 FPS.
+- Tested off screen in a headless gamescope: at 60 Hz, no switch and 30.000 FPS over 449 frames,
+  frame times 29.9 to 36.9 ms; at 144 Hz, a switch to 60 Hz, the only multiple of 30 Wine offered
+  there, and 30.000 FPS over 450 frames. In a 7.7-minute play on a 120 Hz screen, with DXVK's own
+  cap at 30 beside it: 29.98 FPS on average, 2 frames over 40 ms. A headless screen is no real
+  display, so the switch to 120 Hz and the switch back at quit have not run yet.
+
+## `FixStickDeadzone` and `StickDeadzone`
+
+- The game's XInput poll (0x8f6b90) puts XInput's suggested dead zones on the sticks, 7849 of 32767
+  left (24%) and 8689 right (26.5%), with a squared curve. The engine then applies its own 20%
+  round dead zone with a straight rescale (0x6d6720) to the sticks used for moving and aiming.
+  Stacked, aiming needs about 54% of the right stick's travel before the view moves, calculated
+  from those constants.
+- `FixStickDeadzone=1` skips the XInput layer's dead zone and curve and applies a small round dead
+  zone with a straight rescale in its place, `StickDeadzone=0.08`, so a resting stick does not
+  drift the asteroid cannon in chapter 4, which asks the engine for a 1% or smaller dead zone. The
+  engine's 20% stays. Aiming then starts at about 26% of the travel, calculated.
+- The mod's own `DeadzoneFix.cpp` is empty in 1.8.1. Its author wrote in November 2026 that a dead
+  zone patch would come with the next update [4]; 1.8.1 does not have it.
+
+## `LookDeadzone`
+
+- Sets the engine's own dead zone for the right stick, from 0.0 to 0.5. At 0.20, the game's own
+  value, the mod leaves the game's code alone. Any other value points the four right stick calls
+  that use the engine's default (0x435e07, 0x43f561, 0x54495c for aiming and 0x552f37) at the
+  mod's value. The left stick and the cannon keep theirs.
+- Past 0.4 of the stick after the engine's dead zone, the aiming code (0x544990 on) switches from a
+  fixed turn rate to a speed ramp (0x5451e0) that builds while the stick is held. With
+  `StickDeadzone=0.08`, calculated: at 0.20 the view moves from 26.4% of the travel and the ramp
+  takes over from 55.8%; at 0.10 from 17.2% and 50.3%.
+- The mod writes the engine's default dead zone and the ramp's speeds and time to
+  `DeadSpaceFixes.log` once, the first time it reads them in play.
+- The default stays at 0.20 until a comparison of 0.20 and 0.10 in play is done.
+
+## Sources
+
+1. [https://gamerheadquarters.com/articles/dead-space-xbox-series-x-vs-xbox-360-comparison.html](https://gamerheadquarters.com/articles/dead-space-xbox-series-x-vs-xbox-360-comparison.html)
+2. [https://www.pcgamingwiki.com/wiki/Dead_Space](https://www.pcgamingwiki.com/wiki/Dead_Space)
+3. [https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsa](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsa)
+4. [https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31)

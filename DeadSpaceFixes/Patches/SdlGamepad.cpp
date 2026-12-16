@@ -1,5 +1,6 @@
 #include "common.h"
 #include "Utils.h"
+#include "Patches.h"
 #include <mutex>
 
 namespace {
@@ -177,6 +178,8 @@ extern "C" DWORD WINAPI XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pState)
 			newGamepad.sThumbLY = (sdlLeftY == -32768) ? 32767 : -sdlLeftY; //then  we safely invert the y values here
 			newGamepad.sThumbRY = (sdlRightY == -32768) ? 32767 : -sdlRightY;
 
+			Input::DeadzoneFix::Filter(newGamepad);
+
 			static DWORD s_PacketNumber = 1;
 			static XINPUT_GAMEPAD s_LastGamepad{};
 			if (memcmp(&newGamepad, &s_LastGamepad, sizeof(XINPUT_GAMEPAD)) != 0)
@@ -191,7 +194,13 @@ extern "C" DWORD WINAPI XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pState)
 			return ERROR_SUCCESS;
 		}
 	}
-	if (oXInputGetState) return oXInputGetState(dwUserIndex, pState);
+	if (oXInputGetState)
+	{
+		DWORD result = oXInputGetState(dwUserIndex, pState);
+		if (result == ERROR_SUCCESS)
+			Input::DeadzoneFix::Filter(pState->Gamepad);
+		return result;
+	}
 	return ERROR_DEVICE_NOT_CONNECTED;
 }
 

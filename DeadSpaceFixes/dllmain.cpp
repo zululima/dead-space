@@ -81,6 +81,8 @@ void ApplyPatches()
 
 	Input::MouseLook::Apply(hExe);
 
+	Input::DeadzoneFix::Apply(hExe);
+
 	Patches::System::LegacyBorderlessWindow::Apply();
 
 	Features::Modding::ScriptLoader::Apply(hExe);
@@ -97,6 +99,8 @@ int WINAPI hkWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	QueryPerformanceCounter(&start);
 
 	ApplyPatches();
+
+	Features::Graphics::FrameRateCap::ApplyStartup(true);
 
 	QueryPerformanceCounter(&end);
 	double ms = (end.QuadPart - start.QuadPart) * 1000.0 / frequency.QuadPart;
@@ -124,6 +128,7 @@ bool WinMainRedirect(HMODULE hExe)
 DWORD WINAPI MainThread(LPVOID)
 {
 	ApplyPatches();
+	Features::Graphics::FrameRateCap::ApplyStartup(false);
 	LOG_WARN("Important!", "Failed to redirect WinMain!");
 	return 0;
 }

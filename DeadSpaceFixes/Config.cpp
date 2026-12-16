@@ -16,6 +16,9 @@ namespace Config {
 		bool FixMouseSensitivty = true;
 		bool HavokSolverFix = true;
 		bool GameTimerFix = true;
+		bool StickDeadzone = true;
+		float StickDeadzoneSize = 0.08f;
+		float LookDeadzoneSize = 0.20f;
 	}
 
 	namespace Patches {
@@ -30,6 +33,7 @@ namespace Config {
 
 	namespace Features {
 		bool FrameRateCap = false;
+		bool ConsoleFrameRate = false;
 		bool MainMenuCamera = false;
 		float ADSMouseSensitivity = 1.0f;
 		bool D3D9On12 = false;
@@ -61,7 +65,7 @@ namespace Config {
 		// Bump this whenever the config key set changes. A stale config file
 		// is then regenerated with the canonical keys instead of silently
 		// dropping options the current build doesn't know about.
-		constexpr int kConfigVersion = 9;
+		constexpr int kConfigVersion = 10;
 
 		// Every known option is declared here once and used everywhere below,
 		// so the default, the help text and the read/write logic can't drift
@@ -82,6 +86,9 @@ namespace Config {
 			{ kFixesSection,   "FixMouseSensitivty", "1", "Makes it so the mouse sensitivty is no longer tied to the framerate" },
 			{ kFixesSection,   "HavokSolverFix", "1", "Fixes the havok solver deactivation at high FPS. This fixes several issues, most notable to immovable chapter 10 bunks and other kinesis stuff" },
 			{ kFixesSection,   "GameTimerFix", "1", "Fixes the game's timer to prevent the game from slowing down at high FPS and fixes several game breaking bugs as a result of that" },
+			{ kFixesSection,   "FixStickDeadzone", "1", "Removes the extra stick deadzone the game applies on top of its own, which makes aiming need about half the stick before it moves" },
+			{ kFixesSection,   "StickDeadzone", "0.08", "Stick deadzone used when FixStickDeadzone=1, from 0.0 to 0.5 of the stick (raise it if the camera creeps with the stick untouched)" },
+			{ kFixesSection,   "LookDeadzone", "0.20", "The game's own right stick deadzone for looking and aiming, applied after StickDeadzone, from 0.0 to 0.5. 0.20 is the game's own" },
 			{ kPatchesSection, "BorderlessWindowed", "1", "Adds a borderless option in the games resolution list" },
 			{ kPatchesSection, "LegacyBorderlessWindowed", "0", "Run the game in a borderless window instead of fullscreen (legacy as there's a chance of the main borderless patch causing issues when switching resolution)" },
 			{ kPatchesSection, "RemoveTelemetry", "0", "Disable the game's telemetry/data collection" },
@@ -90,6 +97,7 @@ namespace Config {
 			{ kPatchesSection, "SkipLoreVideos", "0", "Make newly-triggered lore/vidlog videos skippable with F" },
 			{ kPatchesSection, "UnlockImpossible", "0", "Unlocks impossible difficulty without having to play through the whole game" },
 			{ kFeaturesSection, "SafeFPSCap", "0", "Cap the framerate to avoid physics/script issues" },
+			{ kFeaturesSection, "ConsoleFrameRate", "0", "Cap at 30 FPS like the console versions, as the screen refresh rate divided by a whole number (at or above 30). A screen with no such rate, such as 144 Hz, runs at 120 Hz while the game runs. Takes over from SafeFPSCap" },
 			{ kFeaturesSection, "MouseMenuCamera", "0", "Allows you to move the main menu camera with a mouse, normally you have to use a controller." },
 			{ kFeaturesSection, "ADSMouseSensitivity", "1.0", "Changes the aim down sights sensitivity when FixMouseSensitivty is enabled. (only applys when FixMouseSensitivty=1)" },
 			{ kFeaturesSection, "UseFXAA", "1", "Swaps the game's basic anti-aliasing for FXAA 3.1 (will look a bit more blurry but deals with aliasing far better" },
@@ -300,6 +308,9 @@ namespace Config {
 		Fixes::FixMouseSensitivty = read(kFixesSection, "FixMouseSensitivty", 1);
 		Fixes::HavokSolverFix = read(kFixesSection, "HavokSolverFix", 1);
 		Fixes::GameTimerFix = read(kFixesSection, "GameTimerFix", 1);
+		Fixes::StickDeadzone = read(kFixesSection, "FixStickDeadzone", 1);
+		Fixes::StickDeadzoneSize = readFloat(kFixesSection, "StickDeadzone", 0.08f, 0.0f, 0.5f);
+		Fixes::LookDeadzoneSize = readFloat(kFixesSection, "LookDeadzone", 0.20f, 0.0f, 0.5f);
 		Patches::BorderlessWindow = read(kPatchesSection, "BorderlessWindowed", 1);
 		Patches::LegacyBorderlessWindow = read(kPatchesSection, "LegacyBorderlessWindowed", 0);
 		Patches::Telemetry = read(kPatchesSection, "RemoveTelemetry", 1);
@@ -308,6 +319,7 @@ namespace Config {
 		Patches::SkipVideos = read(kPatchesSection, "SkipLoreVideos", 0);
 		Patches::UnlockImpossible = read(kPatchesSection, "UnlockImpossible", 0);
 		Features::FrameRateCap = read(kFeaturesSection, "SafeFPSCap", 0);
+		Features::ConsoleFrameRate = read(kFeaturesSection, "ConsoleFrameRate", 0);
 		Features::MainMenuCamera = read(kFeaturesSection, "MouseMenuCamera", 0);
 		Features::ADSMouseSensitivity = readFloat(kFeaturesSection, "ADSMouseSensitivity", 1.0f, 0.01f, 10.0f);
 		Features::UseFXAA = read(kFeaturesSection, "UseFXAA", 1);

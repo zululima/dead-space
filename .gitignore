@@ -429,3 +429,6 @@ FodyWeavers.xsd
 *.msp
 
 Tools/
+
+# Output of build-mingw.sh
+/build/

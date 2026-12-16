@@ -121,8 +121,7 @@ namespace Features {
 
 				AnisotropicFiltering::Apply(device);
 
-				//todo: consider making the fps cap a configurable value
-				if (Config::Features::FrameRateCap)
+				if (Config::Features::FrameRateCap || Config::Features::ConsoleFrameRate)
 					FrameRateCap::Apply(device);
 
 				//never release the game's device, only our own dummy

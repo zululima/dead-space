@@ -53,6 +53,7 @@ namespace Features {
 			void Apply(IDirect3DDevice9* pDummyDevice);
 		}
 		namespace FrameRateCap {
+			void ApplyStartup(bool canSwitchMode);
 			void Apply(IDirect3DDevice9* pDummyDevice);
 		}
 		namespace D3D9 {
@@ -94,6 +95,11 @@ namespace Input {
 	}
 	namespace MenuCamera {
 		void Apply(HMODULE hExe);
+	}
+	namespace DeadzoneFix {
+		void Apply(HMODULE hExe);
+		void Filter(XINPUT_GAMEPAD& pad);
+		void LogAimRamps(BYTE* pAimState);
 	}
 }
 

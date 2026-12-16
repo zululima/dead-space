@@ -10,6 +10,9 @@ namespace Config {
 		extern bool FixMouseSensitivty;
 		extern bool HavokSolverFix;
 		extern bool GameTimerFix;
+		extern bool StickDeadzone;      // FixStickDeadzone
+		extern float StickDeadzoneSize; // StickDeadzone
+		extern float LookDeadzoneSize;  // LookDeadzone
 	}
 
 	namespace Patches {
@@ -24,6 +27,7 @@ namespace Config {
 	
 	namespace Features {
 		extern bool FrameRateCap;      // SafeFPSCap
+		extern bool ConsoleFrameRate;  // ConsoleFrameRate
 		extern bool MainMenuCamera;
 		extern float ADSMouseSensitivity;
 		extern bool D3D9On12;

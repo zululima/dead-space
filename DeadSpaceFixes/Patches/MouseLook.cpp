@@ -1,6 +1,7 @@
 #include "common.h"
 #include "Utils.h"
 #include "Config.h"
+#include "Patches.h"
 
 #include <cfloat>
 #include <cmath>
@@ -101,6 +102,7 @@ namespace Input {
 		void __stdcall AimLookPost(BYTE* pState, float* pYawDeg, float* pPitchDeg, float /*dt*/, float scaleX, float scaleY)
 		{
 			g_LastAimTick = GetTickCount();
+			Input::DeadzoneFix::LogAimRamps(pState);
 
 			float* pMouseStick = GetMouseStick();
 			if (!pMouseStick || (pMouseStick[0] == 0.0f && pMouseStick[1] == 0.0f))
