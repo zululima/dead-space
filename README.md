@@ -8,7 +8,7 @@ console's 30 frames per second (FPS). The rest is the mod's own, as
 | Setting in `DeadSpaceFixes.ini` | Default | What it does |
 |---|---|---|
 | `ConsoleFrameRate` | `0` | Caps at 30 FPS: the screen's refresh rate divided by a whole number, or 120 Hz while the game runs on a 144 Hz screen |
-| `FixStickDeadzone`, `StickDeadzone` | `1`, `0.08` | Removes the XInput dead zone the game stacks on its own, leaving a small one |
+| `FixStickDeadzone`, `StickDeadzone` | `0`, `0.08` | At `1`, removes the XInput dead zone the game stacks on its own, leaving a small one. `0` keeps both, as on the Xbox 360 |
 | `LookDeadzone` | `0.20` | The game's own right stick dead zone, 0.20 as it ships |
 
 Install the [test release](https://github.com/zululima/dead-space-2008-fixes/releases) as

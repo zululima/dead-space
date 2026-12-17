@@ -16,7 +16,7 @@ namespace Config {
 		bool FixMouseSensitivty = true;
 		bool HavokSolverFix = true;
 		bool GameTimerFix = true;
-		bool StickDeadzone = true;
+		bool StickDeadzone = false;
 		float StickDeadzoneSize = 0.08f;
 		float LookDeadzoneSize = 0.20f;
 	}
@@ -86,7 +86,7 @@ namespace Config {
 			{ kFixesSection,   "FixMouseSensitivty", "1", "Makes it so the mouse sensitivty is no longer tied to the framerate" },
 			{ kFixesSection,   "HavokSolverFix", "1", "Fixes the havok solver deactivation at high FPS. This fixes several issues, most notable to immovable chapter 10 bunks and other kinesis stuff" },
 			{ kFixesSection,   "GameTimerFix", "1", "Fixes the game's timer to prevent the game from slowing down at high FPS and fixes several game breaking bugs as a result of that" },
-			{ kFixesSection,   "FixStickDeadzone", "1", "Removes the extra stick deadzone the game applies on top of its own, which makes aiming need about half the stick before it moves" },
+			{ kFixesSection,   "FixStickDeadzone", "0", "Removes the first of the game's two stacked stick deadzones, so aiming starts at about a quarter of the stick instead of half. 0 keeps both, as on the Xbox 360" },
 			{ kFixesSection,   "StickDeadzone", "0.08", "Stick deadzone used when FixStickDeadzone=1, from 0.0 to 0.5 of the stick (raise it if the camera creeps with the stick untouched)" },
 			{ kFixesSection,   "LookDeadzone", "0.20", "The game's own right stick deadzone for looking and aiming, applied after StickDeadzone, from 0.0 to 0.5. 0.20 is the game's own" },
 			{ kPatchesSection, "BorderlessWindowed", "1", "Adds a borderless option in the games resolution list" },
@@ -308,7 +308,7 @@ namespace Config {
 		Fixes::FixMouseSensitivty = read(kFixesSection, "FixMouseSensitivty", 1);
 		Fixes::HavokSolverFix = read(kFixesSection, "HavokSolverFix", 1);
 		Fixes::GameTimerFix = read(kFixesSection, "GameTimerFix", 1);
-		Fixes::StickDeadzone = read(kFixesSection, "FixStickDeadzone", 1);
+		Fixes::StickDeadzone = read(kFixesSection, "FixStickDeadzone", 0);
 		Fixes::StickDeadzoneSize = readFloat(kFixesSection, "StickDeadzone", 0.08f, 0.0f, 0.5f);
 		Fixes::LookDeadzoneSize = readFloat(kFixesSection, "LookDeadzone", 0.20f, 0.0f, 0.5f);
 		Patches::BorderlessWindow = read(kPatchesSection, "BorderlessWindowed", 1);

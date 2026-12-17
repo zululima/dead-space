@@ -37,8 +37,9 @@ the Steam build of `Dead Space.exe`.
   from those constants.
 - The Xbox 360 build has the same two layers, read from the disc's `default.xex`: 7849 and 8689 with
   the same curve in its controller poll (0x826b07e8), then the engine's 20% (0x824b6140). Its turn
-  rates and speed ramp are the PC's too (0x822c7570). So `FixStickDeadzone=0` is how the game shipped
-  on the Xbox 360, and the fix goes past the original. The PlayStation 3 build was not read.
+  rates and speed ramp are the PC's too (0x822c7570). So `FixStickDeadzone=0`, the default
+  since 1.8.1-test.2, is how the game shipped on the Xbox 360, and the fix goes past the original.
+  The PlayStation 3 build was not read.
 - `FixStickDeadzone=1` skips the XInput layer's dead zone and curve and applies a small round dead
   zone with a straight rescale in its place, `StickDeadzone=0.08`, so a resting stick does not
   drift the asteroid cannon in chapter 4, which asks the engine for a 1% or smaller dead zone. The
