@@ -74,7 +74,7 @@ addresses below are in the Steam build of `Dead Space.exe`.
   sets it. `HideContinue=0` leaves the menu as it ships.
 - Tested off screen on 2026-12-17 with two saves present: the menu shows Continue Game, New Game,
   Load Game, Options and Exit to Windows at `0`, and the same without Continue Game at `1`. Loading
-  a save from that menu has not been tested. Release 1.8.1-test.2 does not have the setting.
+  a save from that menu has not been tested.
 
 ## Sources
 

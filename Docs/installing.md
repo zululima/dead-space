@@ -1,18 +1,18 @@
 # Installing
 
-The test release's zip holds these files. Nothing else on the PC changes, apart from the refresh
-rate switch that `ConsoleFrameRate=1` makes while the game runs.
+There is no release: `build-mingw.sh` builds the DLL on Linux, into `build/`. These files make up
+the install. Nothing else on the PC changes, apart from the refresh rate switch that
+`ConsoleFrameRate=1` makes while the game runs.
 
-| File in the zip | Goes to | What it is |
+| File | Goes to | What it is |
 |---|---|---|
-| `Dead Space/xinput1_3.dll` | The game folder, next to `Dead Space.exe` | The mod. It needs the Universal C Runtime, which Windows 10 and 11 include |
-| `Dead Space/DeadSpaceFixes.ini` | The game folder | The mod's settings, below |
-| `Documents/Electronic Arts/Dead Space/joypad.txt` | `Documents\Electronic Arts\Dead Space\` in the Windows user folder | An empty file: [PCGamingWiki's fix](https://www.pcgamingwiki.com/wiki/Dead_Space) for the chapter 4 asteroid cannon getting stuck |
-| `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` | Nowhere | The licences of the code in the DLL |
+| `xinput1_3.dll` | The game folder, next to `Dead Space.exe` | The mod. It needs the Universal C Runtime, which Windows 10 and 11 include |
+| `DeadSpaceFixes.ini` | The game folder | The mod's settings, below. The mod writes it at the first start |
+| `joypad.txt` | `Documents\Electronic Arts\Dead Space\` in the Windows user folder | An empty file: [PCGamingWiki's fix](https://www.pcgamingwiki.com/wiki/Dead_Space) for the chapter 4 asteroid cannon getting stuck |
 
-The ini keeps the mod's defaults apart from these:
+Values for playing the game close to how it shipped, where they differ from the mod's defaults:
 
-| Key | Release | Mod's default | Why |
+| Key | Value | Mod's default | Why |
 |---|---|---|---|
 | `ConsoleFrameRate` | `1` | `0` | 30 FPS, as on the Xbox 360 |
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
