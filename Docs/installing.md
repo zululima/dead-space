@@ -1,8 +1,8 @@
 # Installing
 
-There is no release: `build-mingw.sh` builds the DLL on Linux, into `build/`. These files make up
-the install. Nothing else on the PC changes, apart from the refresh rate switch that
-`ConsoleFrameRate=1` makes while the game runs.
+There is no release. The zip in [test-build](../test-build/install.md) holds these files, and
+`build-mingw.sh` builds the DLL on Linux, into `build/`. Nothing else on the PC changes, apart from
+the refresh rate switch that `ConsoleFrameRate=1` makes while the game runs.
 
 | File | Goes to | What it is |
 |---|---|---|
