@@ -54,7 +54,8 @@ the Steam build of `Dead Space.exe`.
   takes over from 55.8%; at 0.10 from 17.2% and 50.3%.
 - The mod writes the engine's default dead zone and the ramp's speeds and time to
   `DeadSpaceFixes.log` once, the first time it reads them in play.
-- The default stays at 0.20 until a comparison of 0.20 and 0.10 in play is done.
+- The default is 0.20. In a blind comparison of 0.20 and 0.10 in play on 17 December 2026, the
+  tester felt no difference between them.
 
 ## Sources
 
