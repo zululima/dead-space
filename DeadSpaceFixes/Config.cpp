@@ -29,6 +29,7 @@ namespace Config {
 		bool SkipVideos = false;
 		bool LegacyBorderlessWindow = false;
 		bool UnlockImpossible = false;
+		bool HideContinue = true;
 	}
 
 	namespace Features {
@@ -96,6 +97,7 @@ namespace Config {
 			{ kPatchesSection, "SkipIntroToMainMenu", "1", "Skip the boot intro and launch main menu immediately" },
 			{ kPatchesSection, "SkipLoreVideos", "0", "Make newly-triggered lore/vidlog videos skippable with F" },
 			{ kPatchesSection, "UnlockImpossible", "0", "Unlocks impossible difficulty without having to play through the whole game" },
+			{ kPatchesSection, "HideContinue", "1", "Leaves Continue out of the main menu, so a save is opened with Load Game. Continue can change the difficulty when there are several saves" },
 			{ kFeaturesSection, "SafeFPSCap", "0", "Cap the framerate to avoid physics/script issues" },
 			{ kFeaturesSection, "ConsoleFrameRate", "0", "Cap at 30 FPS like the console versions, as the screen refresh rate divided by a whole number (at or above 30). A screen with no such rate, such as 144 Hz, runs at 120 Hz while the game runs. Takes over from SafeFPSCap" },
 			{ kFeaturesSection, "MouseMenuCamera", "0", "Allows you to move the main menu camera with a mouse, normally you have to use a controller." },
@@ -318,6 +320,7 @@ namespace Config {
 		Patches::MainIntro = read(kPatchesSection, "SkipIntroToMainMenu", 0);
 		Patches::SkipVideos = read(kPatchesSection, "SkipLoreVideos", 0);
 		Patches::UnlockImpossible = read(kPatchesSection, "UnlockImpossible", 0);
+		Patches::HideContinue = read(kPatchesSection, "HideContinue", 1);
 		Features::FrameRateCap = read(kFeaturesSection, "SafeFPSCap", 0);
 		Features::ConsoleFrameRate = read(kFeaturesSection, "ConsoleFrameRate", 0);
 		Features::MainMenuCamera = read(kFeaturesSection, "MouseMenuCamera", 0);

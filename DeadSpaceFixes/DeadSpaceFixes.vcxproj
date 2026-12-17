@@ -197,6 +197,7 @@
     <ClCompile Include="Patches\LegacyBorderless.cpp" />
     <ClCompile Include="Patches\LegacyDirectInput.cpp" />
     <ClCompile Include="Patches\LoadingScreen.cpp" />
+    <ClCompile Include="Patches\HideContinue.cpp" />
     <ClCompile Include="Patches\MainIntro.cpp" />
     <ClCompile Include="Patches\MenuCamera.cpp" />
     <ClCompile Include="Patches\MouseLook.cpp" />

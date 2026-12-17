@@ -1,8 +1,8 @@
 # What this fork changes
 
-Three settings on top of DeadSpace2008Fixes 1.8.1, tested on Linux under Proton with a DualSense
-on 2026-12-15 and 2026-12-16. Nothing has been tested on Windows yet. The addresses below are in
-the Steam build of `Dead Space.exe`.
+Four settings on top of DeadSpace2008Fixes 1.8.1, tested on Linux under Proton, the first three
+with a DualSense on 2026-12-15 and 2026-12-16. Nothing has been tested on Windows yet. The
+addresses below are in the Steam build of `Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
 
@@ -61,6 +61,20 @@ the Steam build of `Dead Space.exe`.
   `DeadSpaceFixes.log` once, the first time it reads them in play.
 - The default is 0.20. In a blind comparison of 0.20 and 0.10 in play on 17 December 2026, the
   tester felt no difference between them.
+
+## `HideContinue`
+
+- PCGamingWiki lists a bug where the difficulty changes by itself when several saves are present and
+  one made at the end of a chapter is continued. Its way around it is Load Game in place of Continue
+  Game [2]. The bug was not reproduced here.
+- The Xbox 360 build's `default.xex` has no `Continue` menu entry, while the PC's main menu has one,
+  so it looks like an addition of the PC version.
+- The game leaves Continue Game out when there is no save to continue from (0x613715). The mod makes
+  that check always take that branch, by one byte. New Game stays the selected entry, as the game
+  sets it. `HideContinue=0` leaves the menu as it ships.
+- Tested off screen on 2026-12-17 with two saves present: the menu shows Continue Game, New Game,
+  Load Game, Options and Exit to Windows at `0`, and the same without Continue Game at `1`. Loading
+  a save from that menu has not been tested. Release 1.8.1-test.2 does not have the setting.
 
 ## Sources
 

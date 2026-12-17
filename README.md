@@ -1,15 +1,15 @@
 # dead-space-2008-fixes
 
 [DeadSpace2008Fixes](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes) 1.8.1, Seamus
-McGrath's mod for Dead Space (2008), with three settings added for playing on a controller at the
-console's 30 frames per second (FPS). The rest is the mod's own, as
-[its README](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/blob/1.8.1/README.md) says.
+McGrath's mod for Dead Space (2008), with settings added to play it as on the consoles. The rest is
+[the mod's own](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/blob/1.8.1/README.md).
 
 | Setting in `DeadSpaceFixes.ini` | Default | What it does |
 |---|---|---|
-| `ConsoleFrameRate` | `0` | Caps at 30 FPS: the screen's refresh rate divided by a whole number, or 120 Hz while the game runs on a 144 Hz screen |
-| `FixStickDeadzone`, `StickDeadzone` | `0`, `0.08` | At `1`, removes the XInput dead zone the game stacks on its own, leaving a small one. `0` keeps both, as on the Xbox 360 |
+| `ConsoleFrameRate` | `0` | Caps at 30 frames per second, as on the Xbox 360 |
+| `FixStickDeadzone`, `StickDeadzone` | `0`, `0.08` | `1` makes the sticks' dead zone smaller. `0` is as on the Xbox 360 |
 | `LookDeadzone` | `0.20` | The game's own right stick dead zone, 0.20 as it ships |
+| `HideContinue` | `1` | Leaves Continue Game out of the main menu. Not in 1.8.1-test.2 |
 
 Install the [test release](https://github.com/zululima/dead-space-2008-fixes/releases) as
 [Docs/installing.md](Docs/installing.md) says. [Docs/changes.md](Docs/changes.md) says how each

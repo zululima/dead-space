@@ -17,6 +17,9 @@ namespace Patches {
 	}
 
 	namespace UI {
+		namespace HideContinue {
+			void Apply(HMODULE hExe);
+		}
 		namespace MainIntro {
 			void Apply(HMODULE hExe);
 		}

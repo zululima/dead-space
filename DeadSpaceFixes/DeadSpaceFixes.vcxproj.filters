@@ -119,6 +119,9 @@
     <ClCompile Include="Config.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Patches\HideContinue.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Patches\MainIntro.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

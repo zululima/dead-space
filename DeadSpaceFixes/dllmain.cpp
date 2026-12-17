@@ -44,6 +44,8 @@ void ApplyPatches()
 
 	Patches::UI::MainIntro::Apply(hExe);
 
+	Patches::UI::HideContinue::Apply(hExe);
+
 	Patches::Gameplay::UnlockImpossible::Apply(hExe);
 
 	Fixes::Save::SafeStringHandling::Apply(hExe);

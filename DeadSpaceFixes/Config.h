@@ -23,6 +23,7 @@ namespace Config {
 		extern bool SkipVideos;        // SkipLoreVideos
 		extern bool LegacyBorderlessWindow;
 		extern bool UnlockImpossible;
+		extern bool HideContinue;
 	}
 	
 	namespace Features {
