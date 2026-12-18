@@ -23,4 +23,5 @@ values, and put the files and settings in place as it describes. Then:
 3. Read `DeadSpaceFixes.log` in the game folder for the lines installing.md names and every `[WRN]`
    or `[ERR]` line. Check that the screen's refresh rate is back at what it was.
 4. Report the Windows version, the game folder, those lines, and what the person said about the
-   frame rate, aiming with the stick, vibration, subtitles and the brightness slider.
+   frame rate, the 1280x720 picture, aiming with the stick, vibration, subtitles and the brightness
+   slider.

@@ -15,7 +15,7 @@ commit 040d157 with the settings below, and downloads from
 
 | File | SHA-256 |
 |---|---|
-| `dead-space-2008-fixes.zip` | `a3376d208d42c707f2f71f4a551fa407b31dac15c7660175234fda64145d2814` |
+| `dead-space-2008-fixes.zip` | `43812d314d920f9504a06a36fe9690c48d34f2a1afeef05ade697b0d301ceac1` |
 | `Dead Space/xinput1_3.dll` in the zip | `d78987bd2c3c7a91feadd866e4ad76d2413674531fcd060fbab5dae80b29518b` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
@@ -43,8 +43,8 @@ of the mod, is kept under the same name plus `.old`. The mod writes `DeadSpaceFi
 
 ### The mod's settings
 
-The zip's `DeadSpaceFixes.ini` keeps the mod's defaults, `FixStickDeadzone=0` and `HideContinue=1`
-among them, apart from these keys:
+The zip's `DeadSpaceFixes.ini` keeps the mod's defaults, `FixStickDeadzone=0`, `HideContinue=1`
+and `SSAAScale=1.0`, no supersampling as on the Xbox 360, among them, apart from these keys:
 
 | Key | Value | Mod's default | Why |
 |---|---|---|---|
@@ -53,7 +53,6 @@ among them, apart from these keys:
 | `ForceAnisotropicFiltering` | `0` | `1` | Keeps the game's own texture filtering, 4x anisotropic on the textures it marks, as on the Xbox 360 |
 | `ConsoleBrightness` | `1` | `0` | The brightness curve the game asks for, as on the Xbox 360, also in a window, where the mod draws it and puts Brightness back under Options |
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
-| `SSAAScale` | `2.0` | `1.0` | Renders at twice the width and height, then scales down. Lower it on a weak graphics card |
 | `SkipIntroToMainMenu` | `0` | `1` | Keeps the intro |
 | `RemoveTelemetry` | `1` | `0` in the ini the mod writes, though it reads a missing key as `1` | Removes the game's telemetry |
 
@@ -65,9 +64,10 @@ file's other lines, and makes the folder and the file when they are missing:
 
 | Key | Value | What it is |
 |---|---|---|
-| `Window.Width`, `Window.Height` | The screen's current resolution | The game's resolution |
-| `Window.Fullscreen` | `false` | A window in place of exclusive fullscreen, where the game sets its own refresh rate and the mod switches none |
-| `Window.Borderless` | `true` | The mod's own key, read with `BorderlessWindowed=1` as in the zip: the window covers the screen with no border. That setting also adds a Borderless entry at the screen's size to Resolution, under Options then Visuals |
+| `Window.Width`, `Window.Height` | `1280`, `720` | The game's resolution, the Xbox 360's, which the screen scales up |
+| `Window.Fullscreen` | `true` | Exclusive fullscreen, the only mode that draws at a resolution other than the screen's |
+| `Window.Hz` | `120` when Windows lists 1280x720 at 120 Hz for the main screen, otherwise `60` | The refresh rate the game sets in exclusive fullscreen, a multiple of 30 |
+| `Window.Borderless` | `false` | The mod's own key, read with `BorderlessWindowed=1` as in the zip. That setting also adds a Borderless entry at the screen's size to Resolution, under Options then Visuals, which goes back to a window that covers the screen |
 | `Window.VSync` | `true` | The game's vertical sync |
 | `Audio.Subtitles` | `true` | Subtitles, which start turned off |
 | `Control.Shock` | `true` | Vibration, which starts turned off |
@@ -77,8 +77,10 @@ file's other lines, and makes the folder and the file when they are missing:
 With `ConsoleFrameRate=1` the mod caps at the main screen's refresh rate divided by a whole number:
 30 at 60 and 120 Hz. When no such fraction lands within 0.5 FPS of 30, such as at 144 Hz, it
 switches the main screen, at the same size, to the mode whose refresh rate is the multiple of 30
-closest to 120 while the game runs, and back when the game quits. The rate saved in Windows'
-display settings stays as it was. Nothing else on the PC changes.
+closest to 120 while the game runs, and back when the game quits. That check runs at the start,
+before the game makes its window. In exclusive fullscreen, as installed, the game then sets the
+rate from `Window.Hz`, and the mod caps at a fraction of that rate within a second. The rate saved
+in Windows' display settings stays as it was. Nothing else on the PC changes.
 
 ## Checking it
 
@@ -99,6 +101,7 @@ minute of play with the controller, these lines show that it works:
 | `Sticks reach full output at 95% of their range` | With `ConsoleStickRange=1` |
 | `Kept the game's own texture filtering` | With `ForceAnisotropicFiltering=0` |
 | `Added Brightness to the Options menus in a window too` | With `ConsoleBrightness=1` |
+| `Exclusive fullscreen, handed the game's brightness curve` | With `ConsoleBrightness=1` in exclusive fullscreen, such as "Exclusive fullscreen, handed the game's brightness curve, exponent 0.740, to Direct3D for the screen" |
 | `Drawing the game's brightness curve` | With `ConsoleBrightness=1` in a window, such as "Drawing the game's brightness curve, exponent 0.740, over the 1920x1080 window" |
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
