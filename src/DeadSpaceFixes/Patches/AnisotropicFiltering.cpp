@@ -1,5 +1,6 @@
 #include "common.h"
 #include "Utils.h"
+#include "Config.h"
 
 namespace Features {
 
@@ -9,6 +10,8 @@ namespace Features {
 
 			//Forces 16x anisotropic filtering on all surfaces for crisper textures at
 			//oblique angles, effectively free on modern hardware.
+
+			const char* const kTag = "[Features/Graphics/AnisotropicFiltering]";
 
 			SetSamplerState_t oSetSamplerState = nullptr;
 
@@ -26,11 +29,19 @@ namespace Features {
 
 			void Apply(IDirect3DDevice9* pDummyDevice)
 			{
+				if (!Config::Features::ForceAnisotropicFiltering)
+				{
+					LOG_INFO(kTag, "Kept the game's own texture filtering, 4x anisotropic on the textures it marks, as on the Xbox 360");
+					return;
+				}
+
 				void** pVTable = *reinterpret_cast<void***>(pDummyDevice);
 				void* pSetSamplerStateTarget = pVTable[69];
 
 				MH_CreateHook(pSetSamplerStateTarget, &hkSetSamplerState, reinterpret_cast<LPVOID*>(&oSetSamplerState));
 				MH_EnableHook(pSetSamplerStateTarget);
+
+				LOG_INFO(kTag, "Hooked SetSamplerState, forcing 16x anisotropic filtering on every texture");
 			}
 		}
 	}

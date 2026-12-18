@@ -41,6 +41,7 @@ namespace Config {
 		bool D3D9On12 = false;
 		bool UseFXAA = true;
 		float SSAAScale = 1.0;
+		bool ForceAnisotropicFiltering = true;
 	}
 
 	//config handling: generates DeadSpaceFixes.ini on first launch
@@ -106,6 +107,7 @@ namespace Config {
 			{ kFeaturesSection, "ADSMouseSensitivity", "1.0", "Changes the aim down sights sensitivity when FixMouseSensitivty is enabled. (only applys when FixMouseSensitivty=1)" },
 			{ kFeaturesSection, "UseFXAA", "1", "Swaps the game's basic anti-aliasing for FXAA 3.1 (will look a bit more blurry but deals with aliasing far better" },
 			{ kFeaturesSection, "SSAAScale", "1.0", "Controls the scale of the screen space anti-aliasing, which removes almost all aliasing but at a high performance cost. A value of 1.0 disables it"},
+			{ kFeaturesSection, "ForceAnisotropicFiltering", "1", "Forces 16x anisotropic filtering on every texture. 0 keeps the game's own 4x on the textures it marks, as on the Xbox 360" },
 			{ kFeaturesSection, "D3D9On12", "0", "Enabled D3D9On12 which is Microsoft's D3D9 driver implemented with D3D12, it can fix some issues on new GPUs but will reduce performance (requires a newish version of Windows 10 or 11)" }, };
 
 		// Note: the game's config lives next to the .exe (the DLL runs from the
@@ -330,6 +332,7 @@ namespace Config {
 		Features::ADSMouseSensitivity = readFloat(kFeaturesSection, "ADSMouseSensitivity", 1.0f, 0.01f, 10.0f);
 		Features::UseFXAA = read(kFeaturesSection, "UseFXAA", 1);
 		Features::SSAAScale = readFloat(kFeaturesSection, "SSAAScale", 1.0, 1.0, 4.0);
+		Features::ForceAnisotropicFiltering = read(kFeaturesSection, "ForceAnisotropicFiltering", 1);
 		Features::D3D9On12 = read(kFeaturesSection, "D3D9On12", 0);
 	}
 }

@@ -35,6 +35,7 @@ namespace Config {
 		extern bool D3D9On12;
 		extern bool UseFXAA;
 		extern float SSAAScale;
+		extern bool ForceAnisotropicFiltering;
 	}
 
 	void Load();

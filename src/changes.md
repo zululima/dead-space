@@ -1,9 +1,10 @@
-# What this fork changes
+# What this mod changes
 
-Five settings on top of DeadSpace2008Fixes 1.8.1. Four were tested on Linux under Proton, the
-first three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` has only been
-seen to apply at a start of the game there, not played. Nothing has been tested on Windows yet.
-The addresses below are in the Steam build of `Dead Space.exe`.
+Six settings on top of DeadSpace2008Fixes 1.8.1. Four were tested on Linux under Proton, the first
+three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` and
+`ForceAnisotropicFiltering` have only been seen to apply at a start of the game there, not played.
+Nothing has been tested on Windows yet. The addresses below are in the Steam build of
+`Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
 
@@ -95,6 +96,28 @@ The addresses below are in the Steam build of `Dead Space.exe`.
 - Tested off screen on 2026-12-17 with two saves present: the menu shows Continue Game, New Game,
   Load Game, Options and Exit to Windows at `0`, and the same without Continue Game at `1`. Loading
   a save from that menu has not been tested.
+
+## `ForceAnisotropicFiltering`
+
+- Both builds take a filter for each texture from its data, by the same words: "linear", "point",
+  "aniso" or "ignore" (read on the Xbox 360 at 0x825dba30).
+- The PC turns them into sampler states in the function at 0x7d0390: "point" gives point filtering
+  and a max anisotropy of 1, "aniso" an anisotropic min filter, linear mag and mip filters and a
+  max anisotropy of 4 (0x7d03ce), and the rest linear filtering and 1. A texture whose flag bit 0
+  is clear gets no mip filter. 0x7c1da0 hands these to `SetSamplerState`.
+- The Xbox 360 build does the same at 0x825d94ec to 0x825d9558, read from the disc's
+  `default.xex`: "aniso" gives a max anisotropy of 4 and the rest 1, and 0x823e6370 writes that
+  level to the texture fetch state when a filter is anisotropic. So both builds filter at 4x, and
+  only the textures tagged "aniso". How many textures carry that tag was not counted. Reading the
+  360's filter values as point, linear and anisotropic rests on its Direct3D's numbering, which was
+  not checked.
+- `1`, the default, keeps what 1.8.1 does: its hook on `IDirect3DDevice9::SetSamplerState` turns
+  every mag, min and mip filter into anisotropic and sets a max anisotropy of 16 on every sampler.
+  Besides 16x in place of 4x, this filters the textures the game marks as point sampled and gives a
+  mip filter to those it marks as having none. What that does to the picture was not looked at.
+- `0` installs no hook, so the game's own filtering stands, as on the Xbox 360. The log says which
+  of the two is on.
+- Read from the code of both programs. Not measured in play.
 
 ## Sources
 
