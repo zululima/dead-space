@@ -1,6 +1,7 @@
 #include "common.h"
 #include "Utils.h"
 #include "Config.h"
+#include "Patches/Patches.h"
 #include <mmsystem.h>
 #include <climits>
 #include <cmath>
@@ -225,6 +226,8 @@ namespace Features {
 
 			HRESULT APIENTRY hkPresent(LPDIRECT3DDEVICE9 pDevice, const RECT* pSourceRect, const RECT* pDestRect, HWND hDestWindowOverride, const RGNDATA* pDirtyRegion)
 			{
+				ConsoleBrightness::BeforePresent(pDevice);
+
 				if (g_TargetFPS > 0)
 				{
 					LARGE_INTEGER currentTime;

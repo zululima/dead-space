@@ -140,6 +140,7 @@ typedef int(WINAPI* WSAStartup_t)(WORD wVersionRequested, LPWSADATA lpWSAData);
 typedef UCHAR(WINAPI* Netbios_t)(PNCB pncb);
 
 typedef HRESULT(APIENTRY* EndScene_t)(IDirect3DDevice9*);
+typedef HRESULT(APIENTRY* Reset_t)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 typedef HRESULT(APIENTRY* Present_t)(IDirect3DDevice9*, const RECT*, const RECT*, HWND, const RGNDATA*);
 
 typedef errno_t(*SaveStringCopy_t)(wchar_t* dest, wchar_t* src);

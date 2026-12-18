@@ -131,6 +131,9 @@
     <ClCompile Include="Patches\BorderlessWindow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Patches\ConsoleBrightness.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Patches\D3D9Device.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

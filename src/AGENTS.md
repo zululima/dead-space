@@ -17,9 +17,9 @@ values, and put the files and settings in place as it describes. Then:
 1. Note the screen's refresh rate, then ask the person at the PC before starting the game, and on
    their yes start it with `steam://rungameid/17470`.
 2. Tell them the main menu has no Continue Game, so a save opens with Load Game. Have them play for
-   about a minute with the controller. Then ask them to move the brightness slider in the game's
-   settings from one end to the other, say whether the picture changes, and put it back. Have them
-   quit and say when the game has closed.
+   about a minute with the controller. Then ask them to open Options, then Brightness, move the
+   slider from one end to the other, say whether the picture changes, which it should with
+   `ConsoleBrightness=1`, and put it back. Have them quit and say when the game has closed.
 3. Read `DeadSpaceFixes.log` in the game folder for the lines installing.md names and every `[WRN]`
    or `[ERR]` line. Check that the screen's refresh rate is back at what it was.
 4. Report the Windows version, the game folder, those lines, and what the person said about the

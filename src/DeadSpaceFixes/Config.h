@@ -36,6 +36,7 @@ namespace Config {
 		extern bool UseFXAA;
 		extern float SSAAScale;
 		extern bool ForceAnisotropicFiltering;
+		extern bool ConsoleBrightness;
 	}
 
 	void Load();

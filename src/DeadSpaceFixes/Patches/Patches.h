@@ -55,6 +55,11 @@ namespace Features {
 		namespace AnisotropicFiltering {
 			void Apply(IDirect3DDevice9* pDummyDevice);
 		}
+		namespace ConsoleBrightness {
+			void Apply(IDirect3DDevice9* pDummyDevice, bool hookPresent);
+			bool TakeGameRamp(IDirect3DDevice9* pDevice, const D3DGAMMARAMP& ramp, float exponent);
+			void BeforePresent(IDirect3DDevice9* pDevice);
+		}
 		namespace FrameRateCap {
 			void ApplyStartup(bool canSwitchMode);
 			void Apply(IDirect3DDevice9* pDummyDevice);
@@ -133,6 +138,7 @@ namespace Fixes {
 		}
 		namespace FixFullscreenBrightness {
 			void Apply(IDirect3DDevice9* pDummyDevice);
+			void SetDeviceRamp(IDirect3DDevice9* pDevice, const D3DGAMMARAMP& ramp);
 		}
 	}
 

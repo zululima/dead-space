@@ -1,8 +1,9 @@
 # What this mod changes
 
-Six settings on top of DeadSpace2008Fixes 1.8.1. Four were tested on Linux under Proton, the first
-three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` and
-`ForceAnisotropicFiltering` have only been seen to apply at a start of the game there, not played.
+Seven settings on top of DeadSpace2008Fixes 1.8.1. Five were tested on Linux under Proton, the
+first three with a DualSense on 2026-12-15 and 2026-12-16 and `ConsoleBrightness` off screen on
+2026-12-18, while `ConsoleStickRange` and `ForceAnisotropicFiltering` have only been seen to apply
+at a start of the game there, not played.
 Nothing has been tested on Windows yet. The addresses below are in the Steam build of
 `Dead Space.exe`.
 
@@ -119,9 +120,56 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   of the two is on.
 - Read from the code of both programs. Not measured in play.
 
+## `ConsoleBrightness`
+
+- Both builds turn the brightness slider into a gamma ramp the same way: an exponent of
+  0.94 - 0.4 * slider (PC 0x62b100 with 0.94 at 0xc59428 and 0.4 at 0xc8bf94, Xbox 360 0x823c6cb0
+  with 0x820d7af4 and 0x8211f1d0), then 256 entries of pow(i / 255, exponent) handed to the device
+  (PC 0x7c1140, which calls `IDirect3DDevice9::SetGammaRamp`, Xbox 360 0x825c8148). The slider
+  starts at 0.5 on both, an exponent of 0.74, which brightens the midtones. Read from the code of
+  both programs.
+- On the PC that ramp reaches the screen only in exclusive fullscreen. Microsoft says of Direct3D
+  9's gamma ramp that "you can only set gamma when the app is full screen" [5], and DXVK, which
+  draws the game under Proton, applies a ramp only when the swap chain is not windowed [6]. The
+  game itself leaves Brightness out of its two Options menus unless it runs in exclusive
+  fullscreen (0x6118e0 for the main menu and 0x4e1740 for the pause menu, both by the flag at
+  0xf445c7). So in a window, the mod's borderless one too, the picture has no curve whatever the
+  saved slider value.
+- 1.8.1 hooks `SetGammaRamp` and divides the exponent by 0.74, so that exclusive fullscreen at the
+  default slider shows a straight ramp as a window does.
+- `0`, the default, keeps that: no curve in a window, and the divided one in exclusive fullscreen.
+- `1` gives the picture the ramp the game asks for. In exclusive fullscreen the mod passes the
+  game's ramp to Direct3D with no division and draws nothing. In a window, borderless or not, it
+  draws the ramp itself: right before each `Present` it copies the back buffer and draws the copy
+  back through a pixel shader that looks each colour channel up in a 256 entry texture made from
+  the ramp the game last handed to `SetGammaRamp`. That is after everything the game and the mod
+  draw, the supersampling downscale and FXAA included. Direct3D gets a straight ramp meanwhile, so
+  that a system that does apply a ramp in a window cannot apply the curve twice. `1` also puts
+  Brightness back in both Options menus in a window (the two checks above are skipped), where its
+  slider then changes the picture as it moves.
+- Measured off screen on 2026-12-18 under Proton, on pictures of the main menu on a 1280x720
+  screen, by fitting an exponent between a picture at `1` and one at `0`. In the borderless window
+  with `SSAAScale=2.0`, a saved slider value of 0.0, 0.5 and 1.0 gave 0.94, 0.74 and 0.54 on the
+  mod's own label in the corner, which stands still, and 0.93, 0.73 and 0.53 on the menu's panel,
+  which is animated and differs by a level or two between two starts at `0` as well. In each of
+  the three pictures every pixel holds a level that the 8 bit table for that exponent can give.
+  `SSAAScale=1.0` at the default slider gave 0.74 on the label. So did exclusive fullscreen, and
+  its picture fits the borderless one at 1.00, so the curve is not applied twice there. At `0` the
+  main menu fits that of the build before this setting at 1.00.
+- Also seen there, in the borderless window: Brightness shows under the main menu's Options, the
+  picture follows the slider as it moves, Accept saves the value, and leaving with Escape puts the
+  saved curve back. The curve held across a switch to exclusive fullscreen and back.
+- Not tested: anything on Windows, where the pixel shader, the pass on the game's device and the
+  straight ramp in a window have never run. The pause menu's Brightness entry in a window was not
+  opened, and play past the opening was not tried. What the Xbox 360's video output does to the
+  picture after the ramp was never looked at, so `1` matches the ramp the game asks for there,
+  not what a television then shows.
+
 ## Sources
 
 1. [https://gamerheadquarters.com/articles/dead-space-xbox-series-x-vs-xbox-360-comparison.html](https://gamerheadquarters.com/articles/dead-space-xbox-series-x-vs-xbox-360-comparison.html)
 2. [https://www.pcgamingwiki.com/wiki/Dead_Space](https://www.pcgamingwiki.com/wiki/Dead_Space)
 3. [https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsa](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-changedisplaysettingsa)
 4. [https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31)
+5. [https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/using-gamma-correction](https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/using-gamma-correction)
+6. [https://github.com/ValveSoftware/dxvk/blob/4e89ac3885be2362e8a4b5721487e63050b15d38/src/d3d9/d3d9_swapchain.cpp#L737-L773](https://github.com/ValveSoftware/dxvk/blob/4e89ac3885be2362e8a4b5721487e63050b15d38/src/d3d9/d3d9_swapchain.cpp#L737-L773)

@@ -117,11 +117,16 @@ namespace Features {
 
 				LOG_DEBUG(kTag, "Installing the D3D9 hooks through the %s device", usingDummy ? "dummy" : "game's");
 
+				bool capsFrameRate = Config::Features::FrameRateCap || Config::Features::ConsoleFrameRate;
+
+				//before the brightness fix, which hands it the game's current ramp
+				ConsoleBrightness::Apply(device, !capsFrameRate);
+
 				Fixes::Graphics::FixFullscreenBrightness::Apply(device);
 
 				AnisotropicFiltering::Apply(device);
 
-				if (Config::Features::FrameRateCap || Config::Features::ConsoleFrameRate)
+				if (capsFrameRate)
 					FrameRateCap::Apply(device);
 
 				//never release the game's device, only our own dummy

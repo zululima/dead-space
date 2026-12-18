@@ -1,5 +1,7 @@
 #include "common.h"
 #include "Utils.h"
+#include "Config.h"
+#include "Patches/Patches.h"
 
 #include <cmath>
 
@@ -39,6 +41,13 @@ namespace Fixes
 
 				float exponent = RecoverExponent(*pRamp);
 
+				if (Config::Features::ConsoleBrightness)
+				{
+					if (!Features::Graphics::ConsoleBrightness::TakeGameRamp(pDevice, *pRamp, exponent))
+						oSetGammaRamp(pDevice, iSwapChain, Flags, pRamp);
+					return;
+				}
+
 				if (fabsf(exponent - 1.0f) < 0.01f)
 					return oSetGammaRamp(pDevice, iSwapChain, Flags, pRamp);
 
@@ -57,6 +66,12 @@ namespace Fixes
 				}
 
 				oSetGammaRamp(pDevice, iSwapChain, Flags, &ramp);
+			}
+
+			void SetDeviceRamp(IDirect3DDevice9* pDevice, const D3DGAMMARAMP& ramp)
+			{
+				if (oSetGammaRamp)
+					oSetGammaRamp(pDevice, 0, 0, &ramp);
 			}
 
 			void Apply(IDirect3DDevice9* pDummyDevice)
