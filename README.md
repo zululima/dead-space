@@ -11,5 +11,5 @@ stick dead zones and no Continue Game. [src/changes.md](src/changes.md) says how
 To install it, follow [src/installing.md](src/installing.md), for you or a coding agent such as
 Claude Code.
 
-Code: AGPL-3.0-or-later ([LICENSE](LICENSE)) on the mod's MIT ([LICENSE-MIT](LICENSE-MIT)). Docs and
-pictures: CC BY-SA 4.0 ([LICENSE-PROSE](LICENSE-PROSE)).
+Code: [AGPL-3.0-or-later](LICENSE) on the mod's [MIT](LICENSE-MIT). Docs and pictures:
+[CC BY-SA 4.0](LICENSE-PROSE).
