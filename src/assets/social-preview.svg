@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#07101f"/><stop offset="0.6" stop-color="#0c1d3d"/><stop offset="1" stop-color="#123a73"/>
+</linearGradient></defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<path d="M -50 269 C 320 205, 576 333, 896 243 S 1330 307, 1360 269" fill="none" stroke="#9cc4ff" stroke-opacity="0.23" stroke-width="1.6"/>
+<path d="M -50 304 C 320 232, 576 376, 896 275 S 1330 347, 1360 304" fill="none" stroke="#9cc4ff" stroke-opacity="0.20" stroke-width="2.0"/>
+<path d="M -50 339 C 320 260, 576 419, 896 307 S 1330 387, 1360 339" fill="none" stroke="#9cc4ff" stroke-opacity="0.17" stroke-width="2.4"/>
+<path d="M -50 374 C 320 287, 576 461, 896 340 S 1330 427, 1360 374" fill="none" stroke="#9cc4ff" stroke-opacity="0.15" stroke-width="2.8"/>
+<path d="M -50 410 C 320 315, 576 504, 896 372 S 1330 466, 1360 410" fill="none" stroke="#9cc4ff" stroke-opacity="0.12" stroke-width="3.2"/>
+<path d="M -50 445 C 320 342, 576 547, 896 404 S 1330 506, 1360 445" fill="none" stroke="#9cc4ff" stroke-opacity="0.10" stroke-width="3.6"/>
+<path d="M -50 480 C 320 370, 576 590, 896 436 S 1330 546, 1360 480" fill="none" stroke="#9cc4ff" stroke-opacity="0.08" stroke-width="4.0"/>
+<path d="M 1125 217 A 128 128 0 0 1 1192 312" fill="none" stroke="#3d8bff" stroke-opacity="0.90" stroke-width="7.4" stroke-linecap="round"/>
+<path d="M 1136 196 A 151 151 0 0 1 1215 309" fill="none" stroke="#3d8bff" stroke-opacity="0.65" stroke-width="7.4" stroke-linecap="round"/>
+<path d="M 1147 176 A 174 174 0 0 1 1238 306" fill="none" stroke="#3d8bff" stroke-opacity="0.40" stroke-width="7.4" stroke-linecap="round"/>
+<circle cx="1065" cy="330" r="105" fill="#ffffff" fill-opacity="0.05" stroke="#9cc4ff" stroke-opacity="0.45" stroke-width="3.2"/>
+<circle cx="1065" cy="330" r="40" fill="#3d8bff" fill-opacity="0.18" stroke="#3d8bff" stroke-opacity="0.9" stroke-width="4.2" stroke-dasharray="9.5 7.4"/>
+<circle cx="1114" cy="306" r="52" fill="#050b16" fill-opacity="0.45"/>
+<circle cx="1110" cy="299" r="52" fill="#e8eef8"/>
+<circle cx="1110" cy="299" r="38" fill="none" stroke="#b9c6dc" stroke-width="6.3"/>
+<text x="80" y="275" font-family="Noto Sans" font-weight="700" font-size="78" fill="#ffffff">dead-space-2008-fixes</text>
+<text x="83" y="326" font-family="Noto Sans" font-size="30" fill="#c3d3ea">Dead Space (2008) controller fixes</text>
+<rect x="80" y="383" width="154" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="157" y="411" font-family="Noto Sans" font-size="22" fill="#d6e2f5" text-anchor="middle">30 FPS cap</text>
+<rect x="252" y="383" width="228" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="366" y="411" font-family="Noto Sans" font-size="22" fill="#d6e2f5" text-anchor="middle">Stick dead zones</text>
+<rect x="497" y="383" width="203" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="599" y="411" font-family="Noto Sans" font-size="22" fill="#d6e2f5" text-anchor="middle">Look dead zone</text>
+<rect x="718" y="383" width="191" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="813" y="411" font-family="Noto Sans" font-size="22" fill="#d6e2f5" text-anchor="middle">Hide Continue</text>
+</svg>

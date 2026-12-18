@@ -1,0 +1,23 @@
+# AGENTS.md
+
+## Building
+
+`src/build-mingw.sh` builds `xinput1_3.dll` on Linux with Docker and llvm-mingw into
+`src/build/xinput1_3.dll`, prints its SHA-256 and exits 0. A rebuilt DLL differs from the one in
+`src/test-build/dead-space-2008-fixes.zip` by its build time, so the zip and the hashes in
+[installing.md](installing.md) change only with a new test build.
+
+## Installing
+
+[installing.md](installing.md) says what goes where, what changes, which log lines show that the mod
+works and how it comes out again. Nothing in it has been run on Windows yet. On someone's PC, once
+the files and settings are in place:
+
+1. Note the screen's refresh rate, then ask the person at the PC before starting the game, and on
+   their yes start it with `steam://rungameid/17470`.
+2. Tell them the main menu has no Continue Game, so a save opens with Load Game. Have them play for
+   about a minute with the controller, quit and say when the game has closed.
+3. Read `DeadSpaceFixes.log` in the game folder for the lines installing.md names and every `[WRN]`
+   or `[ERR]` line. Check that the screen's refresh rate is back at what it was.
+4. Report the Windows version, the game folder, those lines, and what the person said about the
+   frame rate, aiming with the stick, vibration and subtitles.

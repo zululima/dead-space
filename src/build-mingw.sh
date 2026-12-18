@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds xinput1_3.dll for 32-bit Windows with llvm-mingw in Docker, on Linux, in place of the
-# Visual Studio project. Output: build/xinput1_3.dll
+# Visual Studio project. Output: src/build/xinput1_3.dll
 set -eu
 cd "$(dirname "$0")"
 image=mstorsjo/llvm-mingw:20261215

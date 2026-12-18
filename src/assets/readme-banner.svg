@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#07101f"/><stop offset="0.6" stop-color="#0c1d3d"/><stop offset="1" stop-color="#123a73"/>
+</linearGradient></defs>
+<rect width="1280" height="400" fill="url(#bg)"/>
+<path d="M -50 168 C 320 128, 576 208, 896 152 S 1330 192, 1360 168" fill="none" stroke="#9cc4ff" stroke-opacity="0.23" stroke-width="1.6"/>
+<path d="M -50 190 C 320 145, 576 235, 896 172 S 1330 217, 1360 190" fill="none" stroke="#9cc4ff" stroke-opacity="0.20" stroke-width="2.0"/>
+<path d="M -50 212 C 320 162, 576 262, 896 192 S 1330 242, 1360 212" fill="none" stroke="#9cc4ff" stroke-opacity="0.17" stroke-width="2.4"/>
+<path d="M -50 234 C 320 180, 576 288, 896 212 S 1330 267, 1360 234" fill="none" stroke="#9cc4ff" stroke-opacity="0.15" stroke-width="2.8"/>
+<path d="M -50 256 C 320 197, 576 315, 896 232 S 1330 292, 1360 256" fill="none" stroke="#9cc4ff" stroke-opacity="0.12" stroke-width="3.2"/>
+<path d="M -50 278 C 320 214, 576 342, 896 252 S 1330 316, 1360 278" fill="none" stroke="#9cc4ff" stroke-opacity="0.10" stroke-width="3.6"/>
+<path d="M -50 300 C 320 231, 576 369, 896 272 S 1330 341, 1360 300" fill="none" stroke="#9cc4ff" stroke-opacity="0.08" stroke-width="4.0"/>
+<path d="M 1156 129 A 98 98 0 0 1 1207 201" fill="none" stroke="#3d8bff" stroke-opacity="0.90" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M 1164 113 A 115 115 0 0 1 1224 199" fill="none" stroke="#3d8bff" stroke-opacity="0.65" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M 1172 98 A 133 133 0 0 1 1242 197" fill="none" stroke="#3d8bff" stroke-opacity="0.40" stroke-width="5.6" stroke-linecap="round"/>
+<circle cx="1110" cy="215" r="80" fill="#ffffff" fill-opacity="0.05" stroke="#9cc4ff" stroke-opacity="0.45" stroke-width="2.4"/>
+<circle cx="1110" cy="215" r="30" fill="#3d8bff" fill-opacity="0.18" stroke="#3d8bff" stroke-opacity="0.9" stroke-width="3.2" stroke-dasharray="7.2 5.6"/>
+<circle cx="1147" cy="197" r="40" fill="#050b16" fill-opacity="0.45"/>
+<circle cx="1144" cy="191" r="40" fill="#e8eef8"/>
+<circle cx="1144" cy="191" r="29" fill="none" stroke="#b9c6dc" stroke-width="4.8"/>
+<text x="70" y="165" font-family="Noto Sans" font-weight="700" font-size="64" fill="#ffffff">dead-space-2008-fixes</text>
+<text x="73" y="208" font-family="Noto Sans" font-size="25" fill="#c3d3ea">Dead Space (2008) controller fixes</text>
+<rect x="70" y="256" width="140" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="140" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">30 FPS cap</text>
+<rect x="226" y="256" width="207" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="330" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Stick dead zones</text>
+<rect x="449" y="256" width="185" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="542" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Look dead zone</text>
+<rect x="650" y="256" width="174" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="737" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Hide Continue</text>
+</svg>
