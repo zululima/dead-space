@@ -3,7 +3,8 @@
 What the mod puts where on a Windows PC, what it changes, how to see that it works and how each
 part comes out again, for a person or a coding agent such as Claude Code. Nothing on this page has
 been run on Windows yet: the settings added here have been tried only on Linux under Proton, as
-[changes.md](changes.md) says. Dead Space has to be closed first.
+[changes.md](changes.md) says. Dead Space has to be closed first. A coding agent that installs the
+mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 ## The build
 
@@ -95,8 +96,7 @@ minute of play with the controller, these lines show that it works:
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
 `[ERR]` says what did not work. Once the game has quit, the screen's refresh rate is back at what it
-was before the start. None of these lines has been seen on Windows yet. A coding agent that installs
-the mod on a PC checks it as [AGENTS.md](AGENTS.md) says.
+was before the start. None of these lines has been seen on Windows yet.
 
 ## Removing it
 
