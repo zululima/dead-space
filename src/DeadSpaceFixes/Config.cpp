@@ -19,6 +19,7 @@ namespace Config {
 		bool StickDeadzone = false;
 		float StickDeadzoneSize = 0.08f;
 		float LookDeadzoneSize = 0.20f;
+		bool ConsoleStickRange = false;
 	}
 
 	namespace Patches {
@@ -90,6 +91,7 @@ namespace Config {
 			{ kFixesSection,   "FixStickDeadzone", "0", "Removes the first of the game's two stacked stick deadzones, so aiming starts at about a quarter of the stick instead of half. 0 keeps both, as on the Xbox 360" },
 			{ kFixesSection,   "StickDeadzone", "0.08", "Stick deadzone used when FixStickDeadzone=1, from 0.0 to 0.5 of the stick (raise it if the camera creeps with the stick untouched)" },
 			{ kFixesSection,   "LookDeadzone", "0.20", "The game's own right stick deadzone for looking and aiming, applied after StickDeadzone, from 0.0 to 0.5. 0.20 is the game's own" },
+			{ kFixesSection,   "ConsoleStickRange", "0", "Gives full stick output at 95% of the stick's range, as on the Xbox 360. 0 keeps the PC's 100%" },
 			{ kPatchesSection, "BorderlessWindowed", "1", "Adds a borderless option in the games resolution list" },
 			{ kPatchesSection, "LegacyBorderlessWindowed", "0", "Run the game in a borderless window instead of fullscreen (legacy as there's a chance of the main borderless patch causing issues when switching resolution)" },
 			{ kPatchesSection, "RemoveTelemetry", "0", "Disable the game's telemetry/data collection" },
@@ -313,6 +315,7 @@ namespace Config {
 		Fixes::StickDeadzone = read(kFixesSection, "FixStickDeadzone", 0);
 		Fixes::StickDeadzoneSize = readFloat(kFixesSection, "StickDeadzone", 0.08f, 0.0f, 0.5f);
 		Fixes::LookDeadzoneSize = readFloat(kFixesSection, "LookDeadzone", 0.20f, 0.0f, 0.5f);
+		Fixes::ConsoleStickRange = read(kFixesSection, "ConsoleStickRange", 0);
 		Patches::BorderlessWindow = read(kPatchesSection, "BorderlessWindowed", 1);
 		Patches::LegacyBorderlessWindow = read(kPatchesSection, "LegacyBorderlessWindowed", 0);
 		Patches::Telemetry = read(kPatchesSection, "RemoveTelemetry", 1);

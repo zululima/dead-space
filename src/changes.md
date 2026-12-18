@@ -1,8 +1,9 @@
 # What this fork changes
 
-Four settings on top of DeadSpace2008Fixes 1.8.1, tested on Linux under Proton, the first three
-with a DualSense on 2026-12-15 and 2026-12-16. Nothing has been tested on Windows yet. The
-addresses below are in the Steam build of `Dead Space.exe`.
+Five settings on top of DeadSpace2008Fixes 1.8.1. Four were tested on Linux under Proton, the
+first three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` has not been
+run at all. Nothing has been tested on Windows yet. The addresses below are in the Steam build of
+`Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
 
@@ -61,6 +62,25 @@ addresses below are in the Steam build of `Dead Space.exe`.
   `DeadSpaceFixes.log` once, the first time it reads them in play.
 - The default is 0.20. In a blind comparison of 0.20 and 0.10 in play on 17 December 2026, the
   tester felt no difference between them.
+
+## `ConsoleStickRange`
+
+- Both builds scale each stick axis to a range of -1000 to 1000 after the XInput layer's dead zone
+  (PC 0x8f7192 to 0x8f7243), then map it to -1 to 1 for the engine.
+- The Xbox 360 build maps it as clamp((axis + 950) / 1900, 0, 1) * 2 - 1 (0x824b4098), read from
+  the disc's `default.xex`, so a stick gives full output at 95% of that range. The PC maps it as
+  clamp((axis + 1000) / 2000, 0, 1) * 2 - 1 (0x751be0), full output only at 100%. So below full
+  output the PC gives 95% of the 360's value: the engine's 20% dead zone ends at 19% of the range
+  on the 360 and at 20% on the PC, and a stick that tops out a little short of its range still
+  reaches full speed on the 360 but not on the PC.
+- `ConsoleStickRange=1` points the two loads of -1000 and 1/2000 (0x751c14 and 0x751c1c) at the
+  mod's own -950 and 1/1900, the 360's values, and leaves the game's constants alone, since other
+  code reads them too. When the code there is not what the mod expects, it changes nothing and
+  writes a warning to the log. `0`, the default, keeps the PC's mapping.
+- The function maps the four stick axes alone. The game reads the triggers as buttons, which do not
+  pass through it. With `FixStickDeadzone=1` the two settings stack, since that one changes the
+  XInput layer before the scaling and this one the mapping after it.
+- Read from the code of both programs. Not measured in play.
 
 ## `HideContinue`
 

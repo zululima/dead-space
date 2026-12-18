@@ -13,6 +13,7 @@ namespace Config {
 		extern bool StickDeadzone;      // FixStickDeadzone
 		extern float StickDeadzoneSize; // StickDeadzone
 		extern float LookDeadzoneSize;  // LookDeadzone
+		extern bool ConsoleStickRange;
 	}
 
 	namespace Patches {

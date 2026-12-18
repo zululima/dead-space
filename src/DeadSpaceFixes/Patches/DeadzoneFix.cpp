@@ -123,10 +123,51 @@ namespace Input
 			LOG_INFO(kTag, "Set the right stick's own deadzone to %.1f%% at %d places", g_LookDeadzone * 100.0f, patched);
 		}
 
+		bool IsReadable(const void* p, size_t size);
+
+		//The pad's per axis mapping (sub_751BE0 in the Steam exe) turns the -1000..1000 stick axis into
+		//clamp((axis + 1000) / 2000, 0, 1) * 2 - 1, the Xbox 360 build into clamp((axis + 950) / 1900, 0, 1) * 2 - 1.
+		//Both constants are shared with other code, so the two loads read ours instead.
+		const float g_StickRangeOffset = -950.0f;
+		const float g_StickRangeScale = 1.0f / 1900.0f;
+
+		void ApplyStickRange(HMODULE hExe)
+		{
+			if (!Config::Fixes::ConsoleStickRange)
+				return;
+
+			//cvtsi2ss xmm0, eax ; subss xmm0, [-1000] ; mulss xmm0, [1/2000] ; comiss xmm1, xmm0
+			uintptr_t addr = Utils::FindPattern(hExe, "F3 0F 2A C0 F3 0F 5C 05 ? ? ? ? F3 0F 59 05 ? ? ? ? 0F 2F C8");
+			if (!addr)
+			{
+				LOG_WARN(kTag, "Couldn't find the stick axis mapping, leaving the stick range at the PC's");
+				return;
+			}
+
+			const float* pOffset = *reinterpret_cast<const float* const*>(addr + 8);
+			const float* pScale = *reinterpret_cast<const float* const*>(addr + 16);
+			if (!IsReadable(pOffset, sizeof(float)) || !IsReadable(pScale, sizeof(float)) || *pOffset != -1000.0f || *pScale != 1.0f / 2000.0f)
+			{
+				LOG_WARN(kTag, "The stick axis mapping at 0x%X doesn't read -1000 and 1/2000, leaving the stick range at the PC's", static_cast<unsigned>(addr + 4));
+				return;
+			}
+
+			//both loads in one write, so a failed write can't leave one of them changed
+			const DWORD newOffset = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&g_StickRangeOffset));
+			const DWORD newScale = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&g_StickRangeScale));
+			BYTE loads[12];
+			memcpy(loads, reinterpret_cast<const void*>(addr + 8), sizeof(loads));
+			memcpy(loads, &newOffset, sizeof(newOffset));
+			memcpy(loads + 8, &newScale, sizeof(newScale));
+			if (Utils::WriteBytes(addr + 8, loads, sizeof(loads)))
+				LOG_INFO(kTag, "Sticks reach full output at 95%% of their range at 0x%X, as on the Xbox 360", static_cast<unsigned>(addr + 4));
+		}
+
 		void Apply(HMODULE hExe)
 		{
 			ApplyXInputDeadzone(hExe);
 			ApplyLookDeadzone(hExe);
+			ApplyStickRange(hExe);
 		}
 
 		void FilterStick(SHORT& x, SHORT& y, float deadzone)
