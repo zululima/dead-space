@@ -43,6 +43,7 @@ namespace Config {
 		float SSAAScale = 1.0;
 		bool ForceAnisotropicFiltering = true;
 		bool ConsoleBrightness = false;
+		float ConsoleTVGamma = 2.2f;
 	}
 
 	//config handling: generates DeadSpaceFixes.ini on first launch
@@ -110,6 +111,7 @@ namespace Config {
 			{ kFeaturesSection, "SSAAScale", "1.0", "Controls the scale of the screen space anti-aliasing, which removes almost all aliasing but at a high performance cost. A value of 1.0 disables it"},
 			{ kFeaturesSection, "ForceAnisotropicFiltering", "1", "Forces 16x anisotropic filtering on every texture. 0 keeps the game's own 4x on the textures it marks, as on the Xbox 360" },
 			{ kFeaturesSection, "ConsoleBrightness", "0", "Applies the brightness curve the game asks for, as on the Xbox 360, in a window too, and shows Brightness under Options there. 0 keeps the picture without the curve in a window, and with the mod's rescaled curve in exclusive fullscreen" },
+			{ kFeaturesSection, "ConsoleTVGamma", "2.2", "With ConsoleBrightness=1, the gamma of the TV to imitate: the Xbox 360 re-codes the game's curve for an HDTV, which then applies its own gamma, about 2.2 on TVs of 2008 (2.4 is darker, 2.0 lighter). 0 applies the game's curve as it is" },
 			{ kFeaturesSection, "D3D9On12", "0", "Enabled D3D9On12 which is Microsoft's D3D9 driver implemented with D3D12, it can fix some issues on new GPUs but will reduce performance (requires a newish version of Windows 10 or 11)" }, };
 
 		// Note: the game's config lives next to the .exe (the DLL runs from the
@@ -336,6 +338,7 @@ namespace Config {
 		Features::SSAAScale = readFloat(kFeaturesSection, "SSAAScale", 1.0, 1.0, 4.0);
 		Features::ForceAnisotropicFiltering = read(kFeaturesSection, "ForceAnisotropicFiltering", 1);
 		Features::ConsoleBrightness = read(kFeaturesSection, "ConsoleBrightness", 0);
+		Features::ConsoleTVGamma = readFloat(kFeaturesSection, "ConsoleTVGamma", 2.2f, 0.0f, 3.0f);
 		Features::D3D9On12 = read(kFeaturesSection, "D3D9On12", 0);
 	}
 }

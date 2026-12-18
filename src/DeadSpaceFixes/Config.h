@@ -37,6 +37,7 @@ namespace Config {
 		extern float SSAAScale;
 		extern bool ForceAnisotropicFiltering;
 		extern bool ConsoleBrightness;
+		extern float ConsoleTVGamma;
 	}
 
 	void Load();

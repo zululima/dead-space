@@ -6,6 +6,8 @@
 #include "Shaders/Supersampling.h"
 
 #include <atomic>
+#include <cmath>
+#include <cstdio>
 
 namespace Features {
 
@@ -15,7 +17,8 @@ namespace Features {
 
 			//Applies the gamma ramp the game hands to SetGammaRamp, which the Xbox 360 build asks for the same way.
 			//Exclusive fullscreen passes it to the screen. A window gets no gamma ramp, so there the ramp is drawn
-			//over the finished back buffer right before Present.
+			//over the finished back buffer right before Present. With ConsoleTVGamma above 0 both get the ramp
+			//turned first into the light the 360 gave on an HDTV.
 
 			const char* const kTag = "[Features/Graphics/ConsoleBrightness]";
 
@@ -83,6 +86,44 @@ namespace Features {
 					0x02000001, 0x800F0800, 0x80E40000,                                     //mov oC0, r0
 					0x0000FFFF
 				};
+
+				//The 360's own SetGammaRamp (0x823e7b70) decodes the game's ramp as sRGB and encodes it again for the display
+				//type VdGetCurrentDisplayGamma reports (0x823fabf0), BT.709 for an HDTV, which then shows it at its own gamma.
+				//This turns that light back into sRGB for a monitor.
+				float ToConsoleTV(float value, float tvGamma)
+				{
+					float light = value <= 0.04045f ? value / 12.92f : powf((value + 0.055f) / 1.055f, 2.4f);
+					float signal = light < 0.018f ? 4.5f * light : 1.099f * powf(light, 0.45f) - 0.099f;
+					light = powf(signal, tvGamma);
+					float out = light <= 0.0031308f ? 12.92f * light : 1.055f * powf(light, 1.0f / 2.4f) - 0.055f;
+					return out < 0.0f ? 0.0f : (out > 1.0f ? 1.0f : out);
+				}
+
+				void ToConsoleTV(WORD (&channel)[256], float tvGamma)
+				{
+					for (WORD& entry : channel)
+						entry = static_cast<WORD>(ToConsoleTV(entry / 65535.0f, tvGamma) * 65535.0f + 0.5f);
+				}
+
+				//the curve as the log names it, called from the thread that calls Present
+				const char* DescribeCurve()
+				{
+					static char text[64];
+					float tvGamma = Config::Features::ConsoleTVGamma;
+					if (tvGamma > 0.0f)
+						snprintf(text, sizeof(text), "exponent %.3f, for a TV of gamma %.2f", g_Exponent, tvGamma);
+					else
+						snprintf(text, sizeof(text), "exponent %.3f, with no TV gamma", g_Exponent);
+					return text;
+				}
+
+				const char* DescribePoints()
+				{
+					static char text[96];
+					snprintf(text, sizeof(text), "0.2, 0.4, 0.6 and 0.8 become %.3f, %.3f, %.3f and %.3f", g_Ramp.green[51] / 65535.0f,
+						g_Ramp.green[102] / 65535.0f, g_Ramp.green[153] / 65535.0f, g_Ramp.green[204] / 65535.0f);
+					return text;
+				}
 
 				template <typename T>
 				void SafeRelease(T*& pObject)
@@ -295,7 +336,8 @@ namespace Features {
 
 					if (g_LoggedMode != Mode::Window)
 					{
-						LOG_INFO(kTag, "Drawing the game's brightness curve, exponent %.3f, over the %ux%u window", g_Exponent, backBuffer.Width, backBuffer.Height);
+						LOG_INFO(kTag, "Drawing the game's brightness curve, %s, over the %ux%u window: %s", DescribeCurve(), backBuffer.Width,
+							backBuffer.Height, DescribePoints());
 						g_LoggedMode = Mode::Window;
 					}
 					return true;
@@ -323,7 +365,8 @@ namespace Features {
 
 					if (!windowed && g_LoggedMode != Mode::Fullscreen)
 					{
-						LOG_INFO(kTag, "Exclusive fullscreen, handed the game's brightness curve, exponent %.3f, to Direct3D for the screen", g_Exponent);
+						LOG_INFO(kTag, "Exclusive fullscreen, handed the game's brightness curve, %s, to Direct3D for the screen: %s", DescribeCurve(),
+							DescribePoints());
 						g_LoggedMode = Mode::Fullscreen;
 					}
 				}
@@ -379,13 +422,21 @@ namespace Features {
 				if (!g_Active)
 					return false;
 
+				D3DGAMMARAMP curve = ramp;
+				if (Config::Features::ConsoleTVGamma > 0.0f)
+				{
+					ToConsoleTV(curve.red, Config::Features::ConsoleTVGamma);
+					ToConsoleTV(curve.green, Config::Features::ConsoleTVGamma);
+					ToConsoleTV(curve.blue, Config::Features::ConsoleTVGamma);
+				}
+
 				AcquireSRWLockExclusive(&g_RampLock);
-				g_GameRamp = ramp;
+				g_GameRamp = curve;
 				g_GameExponent = exponent;
 				g_GameSerial++;
-				//until the first Present comes through the hook, the screen gets what the game asked for
+				//until the first Present comes through the hook, the screen gets the curve straight from here
 				if (!g_Presenting)
-					Fixes::Graphics::FixFullscreenBrightness::SetDeviceRamp(pDevice, ramp);
+					Fixes::Graphics::FixFullscreenBrightness::SetDeviceRamp(pDevice, curve);
 				ReleaseSRWLockExclusive(&g_RampLock);
 				return true;
 			}

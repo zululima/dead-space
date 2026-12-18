@@ -120,7 +120,7 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   of the two is on.
 - Read from the code of both programs. Not measured in play.
 
-## `ConsoleBrightness`
+## `ConsoleBrightness` and `ConsoleTVGamma`
 
 - Both builds turn the brightness slider into a gamma ramp the same way: an exponent of
   0.94 - 0.4 * slider (PC 0x62b100 with 0.94 at 0xc59428 and 0.4 at 0xc8bf94, Xbox 360 0x823c6cb0
@@ -138,8 +138,9 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 - 1.8.1 hooks `SetGammaRamp` and divides the exponent by 0.74, so that exclusive fullscreen at the
   default slider shows a straight ramp as a window does.
 - `0`, the default, keeps that: no curve in a window, and the divided one in exclusive fullscreen.
-- `1` gives the picture the ramp the game asks for. In exclusive fullscreen the mod passes the
-  game's ramp to Direct3D with no division and draws nothing. In a window, borderless or not, it
+- `1` gives the picture the ramp the game asks for, which `ConsoleTVGamma` below then turns into
+  what a TV showed. In exclusive fullscreen the mod passes the ramp to Direct3D with no division
+  and draws nothing. In a window, borderless or not, it
   draws the ramp itself: right before each `Present` it copies the back buffer and draws the copy
   back through a pixel shader that looks each colour channel up in a 256 entry texture made from
   the ramp the game last handed to `SetGammaRamp`. That is after everything the game and the mod
@@ -147,8 +148,9 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   that a system that does apply a ramp in a window cannot apply the curve twice. `1` also puts
   Brightness back in both Options menus in a window (the two checks above are skipped), where its
   slider then changes the picture as it moves.
-- Measured off screen on 2026-12-18 under Proton, on pictures of the main menu on a 1280x720
-  screen, by fitting an exponent between a picture at `1` and one at `0`. In the borderless window
+- Measured off screen on 2026-12-18 under Proton, before `ConsoleTVGamma` existed, so as
+  `ConsoleTVGamma=0` gives it now, on pictures of the main menu on a 1280x720 screen, by fitting
+  an exponent between a picture at `1` and one at `0`. In the borderless window
   with `SSAAScale=2.0`, a saved slider value of 0.0, 0.5 and 1.0 gave 0.94, 0.74 and 0.54 on the
   mod's own label in the corner, which stands still, and 0.93, 0.73 and 0.53 on the menu's panel,
   which is animated and differs by a level or two between two starts at `0` as well. In each of
@@ -159,11 +161,41 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 - Also seen there, in the borderless window: Brightness shows under the main menu's Options, the
   picture follows the slider as it moves, Accept saves the value, and leaving with Escape puts the
   saved curve back. The curve held across a switch to exclusive fullscreen and back.
+- The Xbox 360 does not send the game's ramp to the TV as it is. Its Direct3D, linked into the
+  game, runs the ramp through a table in its `SetGammaRamp` (0x823e7b70, the table from
+  0x823fabf0) that decodes each value as sRGB and encodes it again for the display type that the
+  kernel's `VdGetCurrentDisplayGamma` reports: back to sRGB for type 1, a power for type 3, and
+  BT.709, the TV broadcast curve, for type 2 and any other. Read from the 360's code. The Xenia
+  emulator names type 2 "TV (BT.709)" and has made it its default, as "the closest to the Xbox 360
+  connected to an HDTV" [7][8]. Which type a console reports for which cable was not found. The
+  TV then shows that signal at its own gamma: 2.0 to 2.2 on TVs of 2008 and 2009 that reviews
+  measured [9][10][11], and 2.4 in the later reference, BT.1886 [12].
+- `ConsoleTVGamma` sets that TV's gamma. Above 0 the mod turns each entry of the game's ramp into
+  sRGBencode(BT709encode(sRGBdecode(ramp)) ^ gamma), the light such a TV gave, encoded for an sRGB
+  monitor, and uses that ramp in exclusive fullscreen and in the window alike. `2.2`, the default,
+  is the middle of the range above, and `0` gives the game's ramp as it is. At the default slider
+  and `2.2` the picture has 0.87 times the light of `0` at mid grey (0.5), 0.60 times at 0.2 and
+  0.34 times at 0.1, so it is darker, most of all in the shadows, and levels 0 to 4 of 255 come
+  out black in 8 bits. Computed from the formula. The log line that names the curve gives the TV
+  gamma and what the ramp makes of 0.2, 0.4, 0.6 and 0.8, so exclusive fullscreen can be checked
+  from the log on Windows too, where the ramp goes to the display's own tables and a screenshot
+  does not show it.
+- `ConsoleTVGamma` measured off screen on 2026-12-18 under Proton, on the same main menu
+  pictures, at a saved slider value of 0.0, 0.5 and 1.0 with `2.2` and with `0`, in the
+  borderless window and in exclusive fullscreen. Counted were the panel and label pixels that
+  stood still between two starts at `ConsoleBrightness=0`. The median output at nine levels from
+  26 to 230 was within 1 level of the formula at slider 0.0 and within 3.4 at 0.5 and 1.0, where
+  the same pixels at `0` stray as far from the game's own curve, since the panel is animated. At
+  the default slider, levels 26, 51 and 128 had 0.34, 0.60 and 0.88 times the light of `0`, where
+  the formula gives 0.35, 0.60 and 0.87. Exclusive fullscreen fits the window at 1.00 to 1.03, so
+  the curve is not applied twice, and its log line gives 0.235, 0.461, 0.656 and 0.834 for 0.2,
+  0.4, 0.6 and 0.8 at the default slider, as the formula does. At `0` the picture matches the
+  build before this setting to within 2 levels, the noise between two starts.
 - Not tested: anything on Windows, where the pixel shader, the pass on the game's device and the
   straight ramp in a window have never run. The pause menu's Brightness entry in a window was not
-  opened, and play past the opening was not tried. What the Xbox 360's video output does to the
-  picture after the ramp was never looked at, so `1` matches the ramp the game asks for there,
-  not what a television then shows.
+  opened, and play past the opening was not tried. `ConsoleTVGamma` rests on the 360's code and
+  on what reviews measured of TVs: no console or TV of 2008 showing the game was measured, and the
+  360's piecewise-linear sRGB inside its rendering, which some games use, is not part of it.
 
 ## Sources
 
@@ -173,3 +205,9 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 4. [https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes/issues/31)
 5. [https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/using-gamma-correction](https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/using-gamma-correction)
 6. [https://github.com/ValveSoftware/dxvk/blob/4e89ac3885be2362e8a4b5721487e63050b15d38/src/d3d9/d3d9_swapchain.cpp#L737-L773](https://github.com/ValveSoftware/dxvk/blob/4e89ac3885be2362e8a4b5721487e63050b15d38/src/d3d9/d3d9_swapchain.cpp#L737-L773)
+7. [https://github.com/xenia-canary/xenia-canary/blob/912a64747d8935cb9c0ce5aa53c54f1295b3a2de/src/xenia/kernel/xboxkrnl/xboxkrnl_video.cc](https://github.com/xenia-canary/xenia-canary/blob/912a64747d8935cb9c0ce5aa53c54f1295b3a2de/src/xenia/kernel/xboxkrnl/xboxkrnl_video.cc)
+8. [https://github.com/xenia-project/xenia/commit/ea9ee0d4ba2c586450c7e36b37424c4dffb147ec](https://github.com/xenia-project/xenia/commit/ea9ee0d4ba2c586450c7e36b37424c4dffb147ec)
+9. [https://www.displaymate.com/LCD_Plasma_ShootOut.htm](https://www.displaymate.com/LCD_Plasma_ShootOut.htm)
+10. [https://www.soundandvision.com/node/105568](https://www.soundandvision.com/node/105568)
+11. [https://www.soundandvision.com/node/106576](https://www.soundandvision.com/node/106576)
+12. [https://en.wikipedia.org/wiki/ITU-R_BT.1886](https://en.wikipedia.org/wiki/ITU-R_BT.1886)
