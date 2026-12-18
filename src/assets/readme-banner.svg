@@ -19,13 +19,13 @@
 <circle cx="1144" cy="191" r="40" fill="#e8eef8"/>
 <circle cx="1144" cy="191" r="29" fill="none" stroke="#b9c6dc" stroke-width="4.8"/>
 <text x="70" y="165" font-family="Noto Sans" font-weight="700" font-size="64" fill="#ffffff">dead-space-2008-fixes</text>
-<text x="73" y="208" font-family="Noto Sans" font-size="25" fill="#c3d3ea">Dead Space (2008) controller fixes</text>
+<text x="73" y="208" font-family="Noto Sans" font-size="25" fill="#c3d3ea">Dead Space (2008) on PC as on the Xbox 360</text>
 <rect x="70" y="256" width="140" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
 <text x="140" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">30 FPS cap</text>
-<rect x="226" y="256" width="207" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
-<text x="330" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Stick dead zones</text>
-<rect x="449" y="256" width="185" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
-<text x="542" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Look dead zone</text>
-<rect x="650" y="256" width="174" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
-<text x="737" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Hide Continue</text>
+<rect x="226" y="256" width="151" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="302" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Stick range</text>
+<rect x="393" y="256" width="196" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="491" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">HDTV brightness</text>
+<rect x="605" y="256" width="174" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#9cc4ff" stroke-opacity="0.35"/>
+<text x="692" y="281" font-family="Noto Sans" font-size="20" fill="#d6e2f5" text-anchor="middle">Hide Continue</text>
 </svg>

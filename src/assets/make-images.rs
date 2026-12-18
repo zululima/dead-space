@@ -5,8 +5,8 @@ use render::{FONT, Renderer};
 use std::{env, error::Error, fs, path::Path};
 
 const TITLE: &str = "dead-space-2008-fixes";
-const DESCRIPTION: &str = "Dead Space (2008) controller fixes";
-const CHIPS: [&str; 4] = ["30 FPS cap", "Stick dead zones", "Look dead zone", "Hide Continue"];
+const DESCRIPTION: &str = "Dead Space (2008) on PC as on the Xbox 360";
+const CHIPS: [&str; 4] = ["30 FPS cap", "Stick range", "HDTV brightness", "Hide Continue"];
 
 fn waves(w: f64, h: f64) -> String {
     let n = 7;

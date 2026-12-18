@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="src/assets/readme-banner.png" alt="dead-space-2008-fixes: Dead Space (2008) controller fixes">
+  <img src="src/assets/readme-banner.png" alt="dead-space-2008-fixes: Dead Space (2008) on PC as on the Xbox 360">
 </p>
 
 # dead-space-2008-fixes
 
 [DeadSpace2008Fixes](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes) 1.8.1, Seamus
-McGrath's mod for Dead Space (2008), with settings added to play it as on the Xbox 360: 30 FPS, its
-stick dead zones and no Continue Game. [src/changes.md](src/changes.md) says how each works.
+McGrath's mod for Dead Space (2008), set to play as on the Xbox 360: 30 FPS, its stick, brightness
+and 720p. [src/changes.md](src/changes.md) says how each works.
 
 To install it, follow [src/installing.md](src/installing.md). A coding agent starts at
 [src/AGENTS.md](src/AGENTS.md).
