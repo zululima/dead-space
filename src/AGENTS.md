@@ -4,15 +4,15 @@
 
 `src/build-mingw.sh` builds `xinput1_3.dll` on Linux with Docker and llvm-mingw into
 `src/build/xinput1_3.dll`, prints its SHA-256 and exits 0. A rebuilt DLL differs from the one in
-`src/test-build/dead-space-2008-fixes.zip` by its build time, so the zip and the hashes in
+`src/test-build/Dead Space/xinput1_3.dll` by its build time, so that file and the hashes in
 [installing.md](installing.md) change only with a new test build.
 
 ## Installing
 
 To install the mod on someone's PC, read [installing.md](installing.md) whole: it says what goes
 where, what changes, which log lines show that the mod works and how it comes out again. Nothing in
-it has been run on Windows yet. With Dead Space closed, fetch the zip it names, check both SHA-256
-values, and put the files and settings in place as it describes. Then:
+it has been run on Windows yet. With Dead Space closed, fetch the three files it names, check each
+one's SHA-256, and put the files and settings in place as it describes. Then:
 
 1. Note the screen's refresh rate, then ask the person at the PC before starting the game, and on
    their yes start it with `steam://rungameid/17470`.

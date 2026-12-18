@@ -8,15 +8,14 @@ mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 ## The build
 
-There is no release.
-[src/test-build/dead-space-2008-fixes.zip](test-build/dead-space-2008-fixes.zip) is the build of
-commit d00cd6c with the settings below, and downloads from
-[https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip).
+There is no release. [src/test-build](test-build) holds the build of commit d00cd6c with the
+settings below, each file under the folder it goes to. These are the three to install:
 
-| File | SHA-256 |
+| Download | SHA-256 |
 |---|---|
-| `dead-space-2008-fixes.zip` | `8505d333cb0cdb147cae7bb1e5bd9cf31b0b8857f06ca3cca106130d9f3113bf` |
-| `Dead Space/xinput1_3.dll` in the zip | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
+| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/xinput1_3.dll) | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
+| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `1469c36961f93f42801e1e420fc5d742d289cc7a340ff333edae2fcb84bbe7b8` |
+| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
 `src/build/xinput1_3.dll`. That build has another SHA-256, since the DLL holds the time it was
@@ -28,7 +27,7 @@ The game folder holds `Dead Space.exe`. In Steam, where the game is app 17470, i
 `steamapps\common\Dead Space` in one of the libraries that Steam's `steamapps\libraryfolders.vdf`
 lists. The addresses in [changes.md](changes.md) are those of the Steam build.
 
-| In the zip | Goes to | What it is |
+| In src/test-build | Goes to | What it is |
 |---|---|---|
 | `Dead Space/xinput1_3.dll` | The game folder, next to `Dead Space.exe` | The mod. It needs the Universal C Runtime, which Windows 10 and 11 include |
 | `Dead Space/DeadSpaceFixes.ini` | The game folder | The mod's settings, below. Without it the mod writes one with its own defaults at the first start |
@@ -43,7 +42,7 @@ of the mod, is kept under the same name plus `.old`. The mod writes `DeadSpaceFi
 
 ### The mod's settings
 
-The zip's `DeadSpaceFixes.ini` keeps the mod's defaults, `FixStickDeadzone=0`, `HideContinue=1`
+The build's `DeadSpaceFixes.ini` keeps the mod's defaults, `FixStickDeadzone=0`, `HideContinue=1`
 and `SSAAScale=1.0`, no supersampling as on the Xbox 360, among them, apart from these keys:
 
 | Key | Value | Mod's default | Why |
@@ -67,7 +66,7 @@ file's other lines, and makes the folder and the file when they are missing:
 | `Window.Width`, `Window.Height` | `1280`, `720` | The game's resolution, the Xbox 360's, which the screen scales up |
 | `Window.Fullscreen` | `true` | Exclusive fullscreen, the only mode that draws at a resolution other than the screen's |
 | `Window.Hz` | `120` when Windows lists 1280x720 at 120 Hz for the main screen, otherwise `60` | The refresh rate the game sets in exclusive fullscreen, a multiple of 30 |
-| `Window.Borderless` | `false` | The mod's own key, read with `BorderlessWindowed=1` as in the zip. That setting also adds a Borderless entry at the screen's size to Resolution, under Options then Visuals, which goes back to a window that covers the screen |
+| `Window.Borderless` | `false` | The mod's own key, read with `BorderlessWindowed=1` as in the build's settings. That setting also adds a Borderless entry at the screen's size to Resolution, under Options then Visuals, which goes back to a window that covers the screen |
 | `Window.VSync` | `true` | The game's vertical sync |
 | `Audio.Subtitles` | `true` | Subtitles, which start turned off |
 | `Control.Shock` | `true` | Vibration, which starts turned off |
