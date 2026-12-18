@@ -10,13 +10,13 @@ mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 There is no release.
 [src/test-build/dead-space-2008-fixes.zip](test-build/dead-space-2008-fixes.zip) is the build of
-commit 040d157 with the settings below, and downloads from
+commit d00cd6c with the settings below, and downloads from
 [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip).
 
 | File | SHA-256 |
 |---|---|
-| `dead-space-2008-fixes.zip` | `43812d314d920f9504a06a36fe9690c48d34f2a1afeef05ade697b0d301ceac1` |
-| `Dead Space/xinput1_3.dll` in the zip | `d78987bd2c3c7a91feadd866e4ad76d2413674531fcd060fbab5dae80b29518b` |
+| `dead-space-2008-fixes.zip` | `8505d333cb0cdb147cae7bb1e5bd9cf31b0b8857f06ca3cca106130d9f3113bf` |
+| `Dead Space/xinput1_3.dll` in the zip | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
 `src/build/xinput1_3.dll`. That build has another SHA-256, since the DLL holds the time it was
@@ -51,7 +51,7 @@ and `SSAAScale=1.0`, no supersampling as on the Xbox 360, among them, apart from
 | `ConsoleFrameRate` | `1` | `0` | 30 FPS, as on the Xbox 360 |
 | `ConsoleStickRange` | `1` | `0` | Full stick output at 95% of the stick's range, as on the Xbox 360 |
 | `ForceAnisotropicFiltering` | `0` | `1` | Keeps the game's own texture filtering, 4x anisotropic on the textures it marks, as on the Xbox 360 |
-| `ConsoleBrightness` | `1` | `0` | The brightness curve the game asks for, as on the Xbox 360, also in a window, where the mod draws it and puts Brightness back under Options |
+| `ConsoleBrightness` | `1` | `0` | The brightness curve the game asks for, as an Xbox 360 showed it on a TV of gamma 2.2 (`ConsoleTVGamma=2.2`, the mod's default), also in a window, where the mod draws it and puts Brightness back under Options |
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
 | `SkipIntroToMainMenu` | `0` | `1` | Keeps the intro |
 | `RemoveTelemetry` | `1` | `0` in the ini the mod writes, though it reads a missing key as `1` | Removes the game's telemetry |
@@ -101,8 +101,8 @@ minute of play with the controller, these lines show that it works:
 | `Sticks reach full output at 95% of their range` | With `ConsoleStickRange=1` |
 | `Kept the game's own texture filtering` | With `ForceAnisotropicFiltering=0` |
 | `Added Brightness to the Options menus in a window too` | With `ConsoleBrightness=1` |
-| `Exclusive fullscreen, handed the game's brightness curve` | With `ConsoleBrightness=1` in exclusive fullscreen, such as "Exclusive fullscreen, handed the game's brightness curve, exponent 0.740, to Direct3D for the screen" |
-| `Drawing the game's brightness curve` | With `ConsoleBrightness=1` in a window, such as "Drawing the game's brightness curve, exponent 0.740, over the 1920x1080 window" |
+| `Exclusive fullscreen, handed the game's brightness curve` | With `ConsoleBrightness=1` in exclusive fullscreen, such as "Exclusive fullscreen, handed the game's brightness curve, exponent 0.740, for a TV of gamma 2.20, to Direct3D for the screen: 0.2, 0.4, 0.6 and 0.8 become 0.235, 0.461, 0.656 and 0.834" |
+| `Drawing the game's brightness curve` | With `ConsoleBrightness=1` in a window, such as "Drawing the game's brightness curve, exponent 0.740, for a TV of gamma 2.20, over the 1280x720 window: 0.2, 0.4, 0.6 and 0.8 become 0.235, 0.461, 0.656 and 0.834", or "with no TV gamma" in its place at `ConsoleTVGamma=0` |
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
 `[ERR]` says what did not work. Once the game has quit, the screen's refresh rate is back at what it
