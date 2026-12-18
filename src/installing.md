@@ -10,13 +10,13 @@ mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 There is no release.
 [src/test-build/dead-space-2008-fixes.zip](test-build/dead-space-2008-fixes.zip) is the build of
-commit aef310b with the settings below, and downloads from
+commit 040d157 with the settings below, and downloads from
 [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip).
 
 | File | SHA-256 |
 |---|---|
-| `dead-space-2008-fixes.zip` | `067c9207b2eb91e2427fe20a8ffc855ff94591f2b88acc65fbf7bb11efdbea4f` |
-| `Dead Space/xinput1_3.dll` in the zip | `139763eb692daa7ebedaab60d194ab44ca9adb69be961bc0798b0fbaf52e90df` |
+| `dead-space-2008-fixes.zip` | `a3376d208d42c707f2f71f4a551fa407b31dac15c7660175234fda64145d2814` |
+| `Dead Space/xinput1_3.dll` in the zip | `d78987bd2c3c7a91feadd866e4ad76d2413674531fcd060fbab5dae80b29518b` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
 `src/build/xinput1_3.dll`. That build has another SHA-256, since the DLL holds the time it was
@@ -51,6 +51,7 @@ among them, apart from these keys:
 | `ConsoleFrameRate` | `1` | `0` | 30 FPS, as on the Xbox 360 |
 | `ConsoleStickRange` | `1` | `0` | Full stick output at 95% of the stick's range, as on the Xbox 360 |
 | `ForceAnisotropicFiltering` | `0` | `1` | Keeps the game's own texture filtering, 4x anisotropic on the textures it marks, as on the Xbox 360 |
+| `ConsoleBrightness` | `1` | `0` | The brightness curve the game asks for, as on the Xbox 360, also in a window, where the mod draws it and puts Brightness back under Options |
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
 | `SSAAScale` | `2.0` | `1.0` | Renders at twice the width and height, then scales down. Lower it on a weak graphics card |
 | `SkipIntroToMainMenu` | `0` | `1` | Keeps the intro |
@@ -97,6 +98,8 @@ minute of play with the controller, these lines show that it works:
 | `Removed Continue from the main menu` | With `HideContinue=1` |
 | `Sticks reach full output at 95% of their range` | With `ConsoleStickRange=1` |
 | `Kept the game's own texture filtering` | With `ForceAnisotropicFiltering=0` |
+| `Added Brightness to the Options menus in a window too` | With `ConsoleBrightness=1` |
+| `Drawing the game's brightness curve` | With `ConsoleBrightness=1` in a window, such as "Drawing the game's brightness curve, exponent 0.740, over the 1920x1080 window" |
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
 `[ERR]` says what did not work. Once the game has quit, the screen's refresh rate is back at what it
