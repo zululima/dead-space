@@ -10,13 +10,13 @@ mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 There is no release.
 [src/test-build/dead-space-2008-fixes.zip](test-build/dead-space-2008-fixes.zip) is the build of
-commit 8cb3a05 with the settings below, and downloads from
+commit aef310b with the settings below, and downloads from
 [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/dead-space-2008-fixes.zip).
 
 | File | SHA-256 |
 |---|---|
-| `dead-space-2008-fixes.zip` | `3effbc917a6afbc3b792349090855118173922838ad5ef59d1d5f263482db5c8` |
-| `Dead Space/xinput1_3.dll` in the zip | `43ded8ee340ac5d201ea18ae74408379b213d9a55a51b46a6e4fc3d4b1c3f7e2` |
+| `dead-space-2008-fixes.zip` | `067c9207b2eb91e2427fe20a8ffc855ff94591f2b88acc65fbf7bb11efdbea4f` |
+| `Dead Space/xinput1_3.dll` in the zip | `139763eb692daa7ebedaab60d194ab44ca9adb69be961bc0798b0fbaf52e90df` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
 `src/build/xinput1_3.dll`. That build has another SHA-256, since the DLL holds the time it was
@@ -50,6 +50,7 @@ among them, apart from these keys:
 |---|---|---|---|
 | `ConsoleFrameRate` | `1` | `0` | 30 FPS, as on the Xbox 360 |
 | `ConsoleStickRange` | `1` | `0` | Full stick output at 95% of the stick's range, as on the Xbox 360 |
+| `ForceAnisotropicFiltering` | `0` | `1` | Keeps the game's own texture filtering, 4x anisotropic on the textures it marks, as on the Xbox 360 |
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
 | `SSAAScale` | `2.0` | `1.0` | Renders at twice the width and height, then scales down. Lower it on a weak graphics card |
 | `SkipIntroToMainMenu` | `0` | `1` | Keeps the intro |
@@ -95,6 +96,7 @@ minute of play with the controller, these lines show that it works:
 | `Put the screen back to its own refresh rate` | When the game quits after such a switch |
 | `Removed Continue from the main menu` | With `HideContinue=1` |
 | `Sticks reach full output at 95% of their range` | With `ConsoleStickRange=1` |
+| `Kept the game's own texture filtering` | With `ForceAnisotropicFiltering=0` |
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
 `[ERR]` says what did not work. Once the game has quit, the screen's refresh rate is back at what it
