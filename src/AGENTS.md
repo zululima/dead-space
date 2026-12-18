@@ -9,9 +9,10 @@
 
 ## Installing
 
-[installing.md](installing.md) says what goes where, what changes, which log lines show that the mod
-works and how it comes out again. Nothing in it has been run on Windows yet. On someone's PC, once
-the files and settings are in place:
+To install the mod on someone's PC, read [installing.md](installing.md) whole: it says what goes
+where, what changes, which log lines show that the mod works and how it comes out again. Nothing in
+it has been run on Windows yet. With Dead Space closed, fetch the zip it names, check both SHA-256
+values, and put the files and settings in place as it describes. Then:
 
 1. Note the screen's refresh rate, then ask the person at the PC before starting the game, and on
    their yes start it with `steam://rungameid/17470`.

@@ -8,8 +8,8 @@
 McGrath's mod for Dead Space (2008), with settings added to play it as on the Xbox 360: 30 FPS, its
 stick dead zones and no Continue Game. [src/changes.md](src/changes.md) says how each works.
 
-To install it, follow [src/installing.md](src/installing.md), for you or a coding agent such as
-Claude Code.
+To install it, follow [src/installing.md](src/installing.md). A coding agent starts at
+[src/AGENTS.md](src/AGENTS.md).
 
 Code: [AGPL-3.0-or-later](LICENSE) on the mod's [MIT](LICENSE-MIT). Docs and pictures:
 [CC BY-SA 4.0](LICENSE-PROSE).
