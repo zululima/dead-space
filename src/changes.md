@@ -1,9 +1,9 @@
 # What this fork changes
 
 Five settings on top of DeadSpace2008Fixes 1.8.1. Four were tested on Linux under Proton, the
-first three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` has not been
-run at all. Nothing has been tested on Windows yet. The addresses below are in the Steam build of
-`Dead Space.exe`.
+first three with a DualSense on 2026-12-15 and 2026-12-16, while `ConsoleStickRange` has only been
+seen to apply at a start of the game there, not played. Nothing has been tested on Windows yet.
+The addresses below are in the Steam build of `Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
 
