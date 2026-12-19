@@ -10,7 +10,21 @@ and 720p. [src/changes.md](src/changes.md) says how each works,
 [MIT](LICENSE-MIT). Docs and pictures: [CC BY-SA 4.0](LICENSE-PROSE).
 
 <p align="center">
-  <a href="src/changes.md#consolebrightness-and-consoletvgamma"><img src="src/assets/compare/console-brightness-in-game.gif" width="244" alt="Brightness: a dark room of chapter 1 as the stock game shows it, wiped over to this build's darker picture"></a>
-  <a href="src/changes.md#1280x720"><img src="src/assets/compare/resolution-1280x720-in-game.gif" width="244" alt="Resolution: a close cut at 2560x1440, wiped over to the softer 1280x720 picture"></a>
-  <a href="src/changes.md#hidecontinue"><img src="src/assets/compare/hide-continue-main-menu.gif" width="244" alt="Main menu: the stock game's with Continue Game, wiped over to this build's without it"></a>
+  <a href="src/changes.md#consoleframerate-30-fps"><img src="src/assets/compare/frame-rate-30fps-in-game.gif" width="100%" alt="Frame rate: the same 0.65 seconds of a full stick turn, slowed down, 39 frames of the stock game at 60 FPS beside 20 of this build at 30 FPS"></a>
+</p>
+
+<p align="center">
+  <a href="src/changes.md#consolestickrange"><img src="src/assets/compare/stick-turn-in-game.gif" width="100%" alt="Stick: the right stick held at 80% for 2 seconds while walking, the view turns 161 degrees in the stock game and 95 in this build"></a>
+</p>
+
+<p align="center">
+  <a href="src/changes.md#consolebrightness-and-consoletvgamma"><img src="src/assets/compare/console-brightness-in-game.gif" width="100%" alt="Brightness: two dark rooms of chapter 1 as the stock game shows them, wiped over to this build's darker picture"></a>
+</p>
+
+<p align="center">
+  <a href="src/changes.md#1280x720"><img src="src/assets/compare/resolution-1280x720-in-game.gif" width="100%" alt="Resolution: a close cut at 2560x1440, wiped over to the softer 1280x720 picture"></a>
+</p>
+
+<p align="center">
+  <a href="src/changes.md#hidecontinue"><img src="src/assets/compare/hide-continue-main-menu.gif" width="100%" alt="Main menu: the stock game's with Continue Game, wiped over to this build's without it"></a>
 </p>
