@@ -38,6 +38,7 @@ namespace Config {
 		extern bool ForceAnisotropicFiltering;
 		extern bool ConsoleBrightness;
 		extern float ConsoleTVGamma;
+		extern bool BlackOutOtherScreens;
 	}
 
 	void Load();

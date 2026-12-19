@@ -129,6 +129,8 @@ namespace Features {
 				if (capsFrameRate)
 					FrameRateCap::Apply(device);
 
+				BlackOutScreens::Apply(usingDummy ? nullptr : device);
+
 				//never release the game's device, only our own dummy
 				if (usingDummy)
 					ReleaseDummyDevice();

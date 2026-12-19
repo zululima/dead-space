@@ -3,7 +3,9 @@
 [game-blackout](game-blackout) is a shell script for Linux that runs a game with chosen Philips Hue
 lights off and every screen but the game's covered in black, and puts both back when the game
 quits. It works with any game, Dead Space included, and only on KDE Plasma 6 on Wayland. It is
-not part of the mod and is not used on Windows.
+not part of the mod and is not used on Windows, where the mod's `BlackOutOtherScreens` in
+`DeadSpaceFixes.ini` covers the other screens in black instead, with no lights. See
+[changes.md](changes.md#blackoutotherscreens).
 
 It needs `layer-shell-qt`, `qt6-declarative`, `libkscreen`, `jq`, `curl`, `util-linux` and
 `systemd`, as Arch Linux names the packages. The lights need a Hue bridge on the same network;

@@ -7,7 +7,9 @@ McGrath's mod for Dead Space (2008), set to play as on the Xbox 360: 30 FPS, its
 and 720p. [src/changes.md](src/changes.md) says how each works,
 [src/installing.md](src/installing.md) how to install it, and agents start at
 [src/AGENTS.md](src/AGENTS.md). On Linux, [src/game-blackout.md](src/game-blackout.md) turns Hue
-lights off and other screens black while the game runs. Code: [AGPL-3.0-or-later](LICENSE) on
+lights off and other screens black while the game runs; on Windows the mod's
+`BlackOutOtherScreens` covers the other screens, with no lights.
+Code: [AGPL-3.0-or-later](LICENSE) on
 the mod's [MIT](LICENSE-MIT). Docs and pictures: [CC BY-SA 4.0](LICENSE-PROSE).
 
 <p align="center">

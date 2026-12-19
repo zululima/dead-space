@@ -1,10 +1,10 @@
 # What this mod changes
 
-Seven settings on top of DeadSpace2008Fixes 1.8.1. Five were tested on Linux under Proton, the
+Eight settings on top of DeadSpace2008Fixes 1.8.1. Five were tested on Linux under Proton, the
 first three with a DualSense on 2026-12-15 and 2026-12-16 and `ConsoleBrightness` off screen on
 2026-12-18, while `ConsoleStickRange` was measured off screen on 2026-12-19 with a scripted stick,
 not played, and `ForceAnisotropicFiltering` has only been seen to apply at a start of the game
-there.
+there. `BlackOutOtherScreens` was tested off screen there on 2026-12-19, on virtual screens.
 Nothing has been tested on Windows yet. The addresses below are in the Steam build of
 `Dead Space.exe`.
 
@@ -252,6 +252,32 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   opened, and play past the opening was not tried. `ConsoleTVGamma` rests on the 360's code and
   on what reviews measured of TVs: no console or TV of 2008 showing the game was measured, and the
   360's piecewise-linear sRGB inside its rendering, which some games use, is not part of it.
+
+## `BlackOutOtherScreens`
+
+- The Windows counterpart of the screen part of [game-blackout](game-blackout.md), the repo's
+  Linux script, which also turns Hue lights off. The mod has no lights part. `0`, the default,
+  leaves the other screens as they are.
+- At `1`, once the game has made its Direct3D 9 device, a thread of the mod's own puts a black,
+  borderless, topmost window on every screen but the one the game's window is on. The windows
+  never take the focus, a click on one included: a click that activated one, or went through to
+  the desktop, would take the game out of exclusive fullscreen. With one screen it does nothing.
+  The log says how many screens it covered and whether the game has the focus.
+- Twice a second it checks the game's window. While the window is minimized, as an alt-tab out of
+  exclusive fullscreen leaves it, the black windows are hidden so the other screens can be used,
+  and they come back with the game. It lays them out again on `WM_DISPLAYCHANGE`, which a change of
+  a screen's mode sends, and when the number of screens changes, for which Proton sends none.
+  Nothing is put back at quit: the windows end with the game.
+- Tested off screen on 2026-12-19 under Proton, in a headless KWin with virtual screens of
+  1600x900 and the game in exclusive fullscreen at 1280x720 on the first. At `1` the other two of
+  three screens were black and the game had the focus, as was the other one of two. An alt-tab to
+  another window uncovered them, and going back to the game covered them again. A mode change of
+  the second screen, made by another Wine program, laid the windows out again, and so did turning
+  the third screen off and on: 1 screen covered, then 2. At `0`, and with the key absent, the
+  other screens stayed as they were, and on one screen the log said there was nothing to black
+  out. The log had no warning or error.
+- Not tested: anything on Windows, a screen plugged in or out there, and a click on a black
+  screen, since the headless runs had no mouse.
 
 ## 1280x720
 

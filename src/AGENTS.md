@@ -10,7 +10,8 @@
 ## Installing
 
 `game-blackout` and [game-blackout.md](game-blackout.md) are for Linux and no part of the mod: an
-install on Windows leaves them out.
+install on Windows leaves them out. On Windows the mod's `BlackOutOtherScreens` covers the other
+screens in black, with no lights.
 
 To install the mod on someone's PC, read [installing.md](installing.md) whole: it says what goes
 where, what changes, which log lines show that the mod works and how it comes out again. Nothing in

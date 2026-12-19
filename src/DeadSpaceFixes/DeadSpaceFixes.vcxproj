@@ -184,6 +184,7 @@
     <ClCompile Include="include\MinHook\hook.c" />
     <ClCompile Include="include\MinHook\trampoline.c" />
     <ClCompile Include="Patches\AnisotropicFiltering.cpp" />
+    <ClCompile Include="Patches\BlackOutScreens.cpp" />
     <ClCompile Include="Patches\BorderlessWindow.cpp" />
     <ClCompile Include="Patches\ConsoleBrightness.cpp" />
     <ClCompile Include="Patches\D3D9Device.cpp" />

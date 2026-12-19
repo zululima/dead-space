@@ -67,6 +67,9 @@ namespace Features {
 		namespace D3D9 {
 			void InstallDeviceHooks();
 		}
+		namespace BlackOutScreens {
+			void Apply(IDirect3DDevice9* pGameDevice);
+		}
 		namespace FXAA {
 			void ApplyStartup();
 			void Apply(HMODULE hExe);
