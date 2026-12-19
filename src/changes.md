@@ -86,6 +86,8 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 
 ## `HideContinue`
 
+![The main menu of the stock game, with Continue Game above New Game, then this build's menu without it](assets/compare/hide-continue-main-menu.gif)
+
 - PCGamingWiki lists a bug where the difficulty changes by itself when several saves are present and
   one made at the end of a chapter is continued. Its way around it is Load Game in place of Continue
   Game [2]. The bug was not reproduced here.
@@ -95,8 +97,11 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   that check always take that branch, by one byte. New Game stays the selected entry, as the game
   sets it. `HideContinue=0` leaves the menu as it ships.
 - Tested off screen on 2026-12-17 with two saves present: the menu shows Continue Game, New Game,
-  Load Game, Options and Exit to Windows at `0`, and the same without Continue Game at `1`. Loading
-  a save from that menu has not been tested.
+  Load Game, Options and Exit to Windows at `0`, and the same without Continue Game at `1`. On
+  2026-12-19, also off screen, Load Game at `1` loaded each of the two saves, by keyboard.
+- The picture above is from that day: the stock game's main menu, with no mod file in the game
+  folder, then this build's as [installing.md](installing.md) sets it up, so it is also darker, by
+  the brightness settings below, and drawn at 1280x720.
 
 ## `ForceAnisotropicFiltering`
 
@@ -121,6 +126,8 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 - Read from the code of both programs. Not measured in play.
 
 ## `ConsoleBrightness` and `ConsoleTVGamma`
+
+![Two dark rooms of chapter 1, each first as the stock game shows it in exclusive fullscreen, then wiped over to this build's darker picture](assets/compare/console-brightness-in-game.gif)
 
 - Both builds turn the brightness slider into a gamma ramp the same way: an exponent of
   0.94 - 0.4 * slider (PC 0x62b100 with 0.94 at 0xc59428 and 0.4 at 0xc8bf94, Xbox 360 0x823c6cb0
@@ -191,11 +198,38 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   the curve is not applied twice, and its log line gives 0.235, 0.461, 0.656 and 0.834 for 0.2,
   0.4, 0.6 and 0.8 at the default slider, as the formula does. At `0` the picture matches the
   build before this setting to within 2 levels, the noise between two starts.
+- The picture above was captured off screen on 2026-12-19 under Proton, in a headless gamescope
+  at 2560x1440, from two saves in chapter 1, each loaded from the main menu and left standing at
+  the save station. Before is the stock game: no mod file in the game folder, 2560x1440 in
+  exclusive fullscreen, the slider at its default, so the game's own ramp, as `ConsoleTVGamma=0`
+  gives it. After is this build as [installing.md](installing.md) sets it up, at 1280x720 in
+  exclusive fullscreen with `ConsoleTVGamma=2.2`. Both are scaled to 960x540, and a GIF holds 256
+  colours. The character sways while standing, so the two halves differ a little in pose.
+- Measured on those captures, with this build at 2560x1440 as a third run: on the flat areas that
+  stood still through 16 pictures of each run, this build's level was on average within 0.4 of
+  what the formula makes of the stock game's level, in each of four bands of stock level from 6 to
+  60 and in both saves. Around the save station of the brighter room, the stock picture's levels
+  76, 99, 124 and 166, its 50th, 75th, 90th and 95th percentile there, stood against 58, 84, 112
+  and 160 in this build's, where the formula gives 58, 84, 111 and 158. Pixel by pixel the
+  brighter areas of that room could not be compared: its view sat 2 of 1280 pixels to the side
+  between the stock run and this build's, which was not looked into.
 - Not tested: anything on Windows, where the pixel shader, the pass on the game's device and the
   straight ramp in a window have never run. The pause menu's Brightness entry in a window was not
   opened, and play past the opening was not tried. `ConsoleTVGamma` rests on the 360's code and
   on what reviews measured of TVs: no console or TV of 2008 showing the game was measured, and the
   360's piecewise-linear sRGB inside its rendering, which some games use, is not part of it.
+
+## 1280x720
+
+![A close cut of the character's back and the save station, first at 2560x1440, then wiped over to the softer 1280x720 picture](assets/compare/resolution-1280x720-in-game.gif)
+
+- Not a setting of the mod: [installing.md](installing.md) sets the game's own resolution to
+  1280x720 in exclusive fullscreen, the Xbox 360's, and the screen scales it up.
+- The picture above is a cut of 800x450 pixels of a 2560x1440 screen, from the captures of
+  2026-12-19 described under `ConsoleBrightness` above: this build at 2560x1440, then at 1280x720.
+  The capture holds the game's picture before any scaling, so the 1280x720 one is scaled up 2x
+  here with a bilinear filter. What a screen or a graphics driver makes of 1280x720 was not
+  captured, and can be sharper or softer than this.
 
 ## Sources
 
