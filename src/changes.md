@@ -2,12 +2,15 @@
 
 Seven settings on top of DeadSpace2008Fixes 1.8.1. Five were tested on Linux under Proton, the
 first three with a DualSense on 2026-12-15 and 2026-12-16 and `ConsoleBrightness` off screen on
-2026-12-18, while `ConsoleStickRange` and `ForceAnisotropicFiltering` have only been seen to apply
-at a start of the game there, not played.
+2026-12-18, while `ConsoleStickRange` was measured off screen on 2026-12-19 with a scripted stick,
+not played, and `ForceAnisotropicFiltering` has only been seen to apply at a start of the game
+there.
 Nothing has been tested on Windows yet. The addresses below are in the Steam build of
 `Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
+
+![The same 0.65 seconds of a turn with the right stick held fully right, slowed to 5/12 of the speed: the stock game draws 39 frames at 60 FPS, this build 20 frames at 30 FPS](assets/compare/frame-rate-30fps-in-game.gif)
 
 - The Xbox 360 version runs at 30 FPS [1]. The game scales each frame's stick turn by the frame
   time, capped at one 60 Hz frame (the comment in the mod's `MouseLook.cpp`), so above 30 FPS a
@@ -30,12 +33,28 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   there, and 30.000 FPS over 450 frames. In a 7.7-minute play on a 120 Hz screen, with DXVK's own
   cap at 30 beside it: 29.98 FPS on average, 2 frames over 40 ms. A headless screen is no real
   display, so the switch to 120 Hz and the switch back at quit have not run yet.
+- Measured off screen on 2026-12-19 on a headless 120 Hz screen, with a test build of the mod that
+  gives the game the same stick values from a script in place of a controller and reads the
+  camera's angle each frame. The stock game, with no part of the mod running and its own vsync on,
+  drew 60.00 FPS, half the refresh rate, and this build 30.00. With the right stick held fully
+  right for 2 seconds while walking, the view turned 665.9 degrees in the stock game and 348.2 in
+  this build, so the stock game at 60 FPS turned 1.91 times as far. At 70% and 80% of the stick's
+  travel, against this build with `ConsoleStickRange=0`, it was 1.92 times: 39.1 against 20.4
+  degrees and 160.6 against 83.8. The game's frame time was 16 ms at 60 FPS, where a frame turns
+  0.959 of the step of a full 60 Hz frame, and 33.3 ms at 30 FPS, where it turns one such step.
+  The stock game with vsync off was not run.
+- The picture above is from those runs: every frame each drew in the same 0.65 seconds of the full
+  tilt hold, 39 and 20, at 5/12 of the speed, so a frame of the stock game stays up for 4
+  hundredths of a second and one of this build for 8. Both halves are the game's back buffer
+  scaled to 400x225, copied before any brightness curve.
 
 ## `FixStickDeadzone` and `StickDeadzone`
 
 - The game's XInput poll (0x8f6b90) puts XInput's suggested dead zones on the sticks, 7849 of 32767
-  left (24%) and 8689 right (26.5%), with a squared curve. The engine then applies its own 20%
-  round dead zone with a straight rescale (0x6d6720) to the sticks used for moving and aiming.
+  left (24%) and 8689 right (26.5%), with a curve: the output is the input times (distance minus
+  dead zone) / (full travel minus dead zone), which the turning runs of `ConsoleStickRange` fit.
+  The engine then applies its own 20% round dead zone with a straight rescale (0x6d6720) to the
+  sticks used for moving and aiming.
   Stacked, aiming needs about 54% of the right stick's travel before the view moves, calculated
   from those constants.
 - The Xbox 360 build has the same two layers, read from the disc's `default.xex`: 7849 and 8689 with
@@ -67,6 +86,8 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 
 ## `ConsoleStickRange`
 
+![The right stick held at 80% to the right for 2 seconds while walking: the view turns 161 degrees in the stock game at 60 FPS and 95 degrees in this build at 30 FPS](assets/compare/stick-turn-in-game.gif)
+
 - Both builds scale each stick axis to a range of -1000 to 1000 after the XInput layer's dead zone
   (PC 0x8f7192 to 0x8f7243), then map it to -1 to 1 for the engine.
 - The Xbox 360 build maps it as clamp((axis + 950) / 1900, 0, 1) * 2 - 1 (0x824b4098), read from
@@ -82,7 +103,20 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 - The function maps the four stick axes alone. The game reads the triggers as buttons, which do not
   pass through it. With `FixStickDeadzone=1` the two settings stack, since that one changes the
   XInput layer before the scaling and this one the mapping after it.
-- Read from the code of both programs. Not measured in play.
+- Read from the code of both programs, and measured off screen on 2026-12-19 with the scripted
+  stick of the `ConsoleFrameRate` test above: this build at 30 FPS, walking, the right stick held
+  to the right for 2 seconds. At 60%, 70% and 80% of the stick's travel the engine got 0.273, 0.414
+  and 0.582 at `0`, as in the stock game, and 0.287, 0.436 and 0.613 at `1`, 1/0.95 times as much.
+  The view turned 20.4 degrees at 70% and 83.8 at 80% at `0`, and 28.6 and 95.3 at `1`: 40% and
+  14% further, since the dead zones take the same amount off either value. At full tilt it turned
+  348.2 degrees at both.
+- At 60% the view did not turn at either setting, nor in the stock game. The walking camera puts a
+  dead zone of 0.2 of its own (the camera's value at +0x128) on what the engine's 20% leaves, so
+  the view starts to turn at about 66% of the travel at `0` and 65% at `1`, calculated from the
+  values above. Aiming was not measured.
+- The picture above is the 80% hold in the stock game and in this build as installed, so it shows
+  this setting and `ConsoleFrameRate` together: 160.6 degrees at 60 FPS against 95.3 at 30 FPS.
+  Not played with a real controller.
 
 ## `HideContinue`
 
