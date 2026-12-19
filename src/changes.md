@@ -86,7 +86,7 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
 
 ## `HideContinue`
 
-![The main menu of the stock game, with Continue Game above New Game, then this build's menu without it](assets/compare/hide-continue-main-menu.gif)
+![The main menu of the stock game, with Continue Game above New Game, wiped over to this build's menu without it](assets/compare/hide-continue-main-menu.gif)
 
 - PCGamingWiki lists a bug where the difficulty changes by itself when several saves are present and
   one made at the end of a chapter is continued. Its way around it is Load Game in place of Continue
