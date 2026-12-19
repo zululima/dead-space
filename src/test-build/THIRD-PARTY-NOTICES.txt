@@ -1,6 +1,6 @@
-xinput1_3.dll is dead-space-2008-fixes at commit 271e052, under the GNU Affero General Public
+xinput1_3.dll is dead-space at commit 271e052, under the GNU Affero General Public
 License 3.0 or later (LICENSE.txt). Its source:
-https://github.com/zululima/dead-space-2008-fixes/tree/271e052
+https://github.com/zululima/dead-space/tree/271e052
 It contains code under the licences below.
 
 ================================================================================

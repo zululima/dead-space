@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src/assets/readme-banner.png" alt="dead-space-2008-fixes: Dead Space (2008) on PC as on the Xbox 360">
+  <img src="src/assets/readme-banner.png" alt="dead-space: Dead Space (2008) on PC as on the Xbox 360">
 </p>
 
-# dead-space-2008-fixes
+# dead-space
 
 [DeadSpace2008Fixes](https://github.com/seamusduncmcgrath/DeadSpace2008Fixes) 1.8.1, Seamus
 McGrath's mod for Dead Space (2008), set to play as on the Xbox 360: 30 FPS, its stick, brightness

@@ -1,4 +1,4 @@
-# Installing dead-space-2008-fixes
+# Installing dead-space
 
 What the mod puts where on a Windows PC, what it changes, how to see that it works and how each
 part comes out again, for a person or a coding agent such as Claude Code. Nothing on this page has
@@ -13,9 +13,9 @@ settings below, each file under the folder it goes to. These are the three to in
 
 | Download | SHA-256 |
 |---|---|
-| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/xinput1_3.dll) | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
-| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `1469c36961f93f42801e1e420fc5d742d289cc7a340ff333edae2fcb84bbe7b8` |
-| [https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt](https://raw.githubusercontent.com/zululima/dead-space-2008-fixes/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll) | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `1469c36961f93f42801e1e420fc5d742d289cc7a340ff333edae2fcb84bbe7b8` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
 `src/build/xinput1_3.dll`. That build has another SHA-256, since the DLL holds the time it was
