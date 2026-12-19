@@ -8,13 +8,13 @@ mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 ## The build
 
-There is no release. [src/test-build](test-build) holds the build of commit d00cd6c with the
+There is no release. [src/test-build](test-build) holds the build of commit c709b66 with the
 settings below, each file under the folder it goes to. These are the three to install:
 
 | Download | SHA-256 |
 |---|---|
-| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll) | `017126215b50be29e005ecbca94a0437dfbae4568b6f6484369593043c24661b` |
-| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `1469c36961f93f42801e1e420fc5d742d289cc7a340ff333edae2fcb84bbe7b8` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll) | `573ace45c3f655ff3ada5f38f2db7abff9ef6ae3f11dd333598082fc51cab8a2` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `9dbabb59122f284f1fc6839d3736c0577490e2f2b9f4d9fa6726f4ee18f55352` |
 | [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 `src/build-mingw.sh` builds the DLL on Linux, with Docker and llvm-mingw, into
@@ -54,6 +54,7 @@ and `SSAAScale=1.0`, no supersampling as on the Xbox 360, among them, apart from
 | `UseFXAA` | `0` | `1` | Keeps the game's own anti-aliasing |
 | `SkipIntroToMainMenu` | `0` | `1` | Keeps the intro |
 | `RemoveTelemetry` | `1` | `0` in the ini the mod writes, though it reads a missing key as `1` | Removes the game's telemetry |
+| `BlackOutOtherScreens` | `1` | `0` | Covers every other screen in black while the game runs, and uncovers them while it is minimized. With one screen it does nothing |
 
 ### The game's settings
 
@@ -102,6 +103,7 @@ minute of play with the controller, these lines show that it works:
 | `Added Brightness to the Options menus in a window too` | With `ConsoleBrightness=1` |
 | `Exclusive fullscreen, handed the game's brightness curve` | With `ConsoleBrightness=1` in exclusive fullscreen, such as "Exclusive fullscreen, handed the game's brightness curve, exponent 0.740, for a TV of gamma 2.20, to Direct3D for the screen: 0.2, 0.4, 0.6 and 0.8 become 0.235, 0.461, 0.656 and 0.834" |
 | `Drawing the game's brightness curve` | With `ConsoleBrightness=1` in a window, such as "Drawing the game's brightness curve, exponent 0.740, for a TV of gamma 2.20, over the 1280x720 window: 0.2, 0.4, 0.6 and 0.8 become 0.235, 0.461, 0.656 and 0.834", or "with no TV gamma" in its place at `ConsoleTVGamma=0` |
+| `in black, the game's window is on` | With `BlackOutOtherScreens=1` and more than one screen, such as "Covered 2 other screens in black, the game's window is on \\.\DISPLAY1 and has the focus". With one screen: `Only the game's screen` |
 
 With `FixStickDeadzone=0` no line says `Removed the XInput stick deadzone`. A line marked `[WRN]` or
 `[ERR]` says what did not work. Once the game has quit, the screen's refresh rate is back at what it
