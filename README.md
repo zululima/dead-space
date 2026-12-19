@@ -6,8 +6,9 @@
 McGrath's mod for Dead Space (2008), set to play as on the Xbox 360: 30 FPS, its stick, brightness
 and 720p. [src/changes.md](src/changes.md) says how each works,
 [src/installing.md](src/installing.md) how to install it, and agents start at
-[src/AGENTS.md](src/AGENTS.md). Code: [AGPL-3.0-or-later](LICENSE) on the mod's
-[MIT](LICENSE-MIT). Docs and pictures: [CC BY-SA 4.0](LICENSE-PROSE).
+[src/AGENTS.md](src/AGENTS.md). On Linux, [src/game-blackout.md](src/game-blackout.md) turns Hue
+lights off and other screens black while the game runs. Code: [AGPL-3.0-or-later](LICENSE) on
+the mod's [MIT](LICENSE-MIT). Docs and pictures: [CC BY-SA 4.0](LICENSE-PROSE).
 
 <p align="center">
   <a href="src/changes.md#consoleframerate-30-fps"><img src="src/assets/compare/frame-rate-30fps-in-game.gif" width="100%" alt="Frame rate: the same 0.65 seconds of a full stick turn, slowed down, 39 frames of the stock game at 60 FPS beside 20 of this build at 30 FPS"></a>

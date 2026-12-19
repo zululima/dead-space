@@ -9,6 +9,9 @@
 
 ## Installing
 
+`game-blackout` and [game-blackout.md](game-blackout.md) are for Linux and no part of the mod: an
+install on Windows leaves them out.
+
 To install the mod on someone's PC, read [installing.md](installing.md) whole: it says what goes
 where, what changes, which log lines show that the mod works and how it comes out again. Nothing in
 it has been run on Windows yet. With Dead Space closed, fetch the three files it names, check each

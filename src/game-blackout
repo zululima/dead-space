@@ -1,0 +1,189 @@
+#!/bin/bash
+# Runs a command, such as a game, with chosen Philips Hue lights off and every screen but the
+# game's covered by a black overlay, and puts both back when the command exits. Each switch is
+# logged to the journal under game-blackout. KDE Plasma 6 on Wayland only. See game-blackout.md.
+# Usage: game-blackout COMMAND...
+#        game-blackout --dry-run COMMAND...   prints what it would switch, switches nothing
+#        game-blackout --restore              puts back lights that a killed run left off
+# The game's screen is the primary one unless GAME_BLACKOUT_OUTPUT names another. The lights are
+# those GAME_BLACKOUT_LIGHTS lists, none when it is unset.
+
+set -u
+
+# Steam's preload and library path are for the game, not for this script's own tools.
+game_env=()
+[ -n "${LD_PRELOAD+x}" ] && game_env+=("LD_PRELOAD=$LD_PRELOAD")
+[ -n "${LD_LIBRARY_PATH+x}" ] && game_env+=("LD_LIBRARY_PATH=$LD_LIBRARY_PATH")
+unset LD_PRELOAD LD_LIBRARY_PATH
+
+config=${GAME_BLACKOUT_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/game-blackout/env}
+[ -r "$config" ] && . "$config"
+HUE_BRIDGE=${HUE_BRIDGE:-} HUE_KEY=${HUE_KEY:-}
+lights=${GAME_BLACKOUT_LIGHTS:-}
+[ -n "$HUE_BRIDGE" ] && [ -n "$HUE_KEY" ] || lights=
+saved=${XDG_STATE_HOME:-$HOME/.local/state}/game-blackout/lights.json
+dry=
+
+log() {
+  echo "game-blackout: ${dry:+dry run: }$*" >&2
+  [ -n "$dry" ] || logger -t game-blackout -- "$*" 2>/dev/null
+}
+
+hue_put() {
+  local i reply
+  for i in 1 2 3; do
+    reply=$(curl -s -m 3 -X PUT "http://$HUE_BRIDGE/api/$HUE_KEY/lights/$1/state" -d "$2")
+    case $reply in *'"success"'*) return 0 ;; esac
+    sleep 1
+  done
+  return 1
+}
+
+# Saves each light that is on and reachable, with what puts it back, then turns it off.
+lights_off() {
+  local id reply status name put all='{}'
+  for id in $lights; do
+    status= name= put=
+    reply=$(curl -s -m 3 "http://$HUE_BRIDGE/api/$HUE_KEY/lights/$id")
+    IFS=$'\t' read -r status name put < <(jq -r '
+      if type != "object" or .state == null then "none"
+      elif .state.reachable != true then "unreachable\t\(.name)"
+      elif .state.on != true then "off\t\(.name)"
+      else .state as $s
+        | ({on: true, bri: $s.bri}
+           + if $s.colormode == "ct" then {ct: $s.ct}
+             elif $s.colormode == "xy" then {xy: $s.xy}
+             elif $s.colormode == "hs" then {hue: $s.hue, sat: $s.sat}
+             else {} end
+           | with_entries(select(.value != null))) as $put
+        | "on\t\(.name)\t\($put | tojson)"
+      end' <<<"$reply" 2>/dev/null)
+    case ${status:-none} in
+      none) log "light $id: no state from the bridge, left alone" ;;
+      unreachable) log "light $id \"$name\": unreachable, left alone" ;;
+      off) log "light $id \"$name\": already off, left alone" ;;
+      on)
+        all=$(jq -c --arg id "$id" --argjson put "$put" '.[$id] = $put' <<<"$all")
+        mkdir -p "${saved%/*}" && printf '%s\n' "$all" > "$saved"
+        if [ -n "$dry" ]; then
+          log "would turn off light $id \"$name\", saved as $put"
+        elif hue_put "$id" '{"on":false}'; then
+          log "light $id \"$name\" off, saved as $put"
+        else
+          log "light $id \"$name\": no answer from the bridge, left on"
+        fi
+        ;;
+    esac
+  done
+}
+
+# Puts back each saved light, and keeps any the bridge did not answer for game-blackout --restore.
+restore_lights() {
+  [ -s "$saved" ] || return 0
+  local id put failed='{}'
+  while IFS=$'\t' read -r id put; do
+    if [ -n "$dry" ]; then
+      log "would put light $id back: $put"
+    elif hue_put "$id" "$put"; then
+      log "light $id back: $put"
+    else
+      log "light $id: no answer from the bridge, kept for game-blackout --restore"
+      failed=$(jq -c --arg id "$id" --argjson put "$put" '.[$id] = $put' <<<"$failed")
+    fi
+  done < <(jq -r 'to_entries[] | "\(.key)\t\(.value | tojson)"' "$saved")
+  if [ "$failed" = '{}' ]; then rm -f "$saved"; else printf '%s\n' "$failed" > "$saved"; fi
+}
+
+overlay_qml() {
+  cat <<'EOF'
+import QtQuick
+import QtQuick.Window
+import org.kde.layershell 1.0 as LayerShell
+
+Instantiator {
+    readonly property string gameOutput: Qt.application.arguments[Qt.application.arguments.length - 1]
+    model: Qt.application.screens
+    delegate: Window {
+        required property var modelData
+        // Without the screen's own geometry, Qt puts the layer surface on the first screen.
+        screen: modelData
+        x: modelData.virtualX
+        y: modelData.virtualY
+        width: modelData.width
+        height: modelData.height
+        visible: false
+        color: "black"
+        LayerShell.Window.scope: "game-blackout"
+        LayerShell.Window.layer: LayerShell.Window.LayerOverlay
+        LayerShell.Window.anchors: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorBottom
+            | LayerShell.Window.AnchorLeft | LayerShell.Window.AnchorRight
+        LayerShell.Window.exclusionZone: -1
+        LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+        LayerShell.Window.activateOnShow: false
+        Component.onCompleted: visible = modelData.name !== gameOutput
+        MouseArea { anchors.fill: parent; cursorShape: Qt.BlankCursor }
+    }
+}
+EOF
+}
+
+# Covers every screen but the game's. Steam's overlay and MangoHud are kept out of it, and
+# pdeathsig ends it should this script be killed.
+overlay_on() {
+  local screens game others
+  screens=$(kscreen-doctor -j 2>/dev/null)
+  game=${GAME_BLACKOUT_OUTPUT:-$(jq -r '[.outputs[] | select(.enabled and .connected)]
+    | sort_by(if .priority > 0 then .priority else 1e9 end) | .[0].name // empty' <<<"$screens" 2>/dev/null)}
+  others=$(jq -r --arg g "$game" '[.outputs[] | select(.enabled and .connected and .name != $g)
+    | .name] | join(" ")' <<<"$screens" 2>/dev/null)
+  if [ -z "$game" ]; then
+    log "no screens from kscreen-doctor, none blacked out"
+    return
+  fi
+  if [ -n "$dry" ]; then
+    log "would black out ${others:-no other screen} (game on $game)"
+    return
+  fi
+  qml=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/game-blackout-XXXXXX.qml")
+  overlay_qml > "$qml"
+  env -u MANGOHUD -u MANGOHUD_CONFIGFILE -u ENABLE_VK_LAYER_VALVE_steam_overlay_1 QT_QPA_PLATFORM=wayland \
+    setpriv --pdeathsig TERM systemd-cat -t game-blackout qml6 "$qml" -- "$game" &
+  overlay_pid=$!
+  log "blacked out ${others:-no other screen} (game on $game), overlay pid $overlay_pid"
+}
+
+overlay_off() {
+  [ -n "${overlay_pid:-}" ] || return 0
+  kill "$overlay_pid" 2>/dev/null
+  wait "$overlay_pid" 2>/dev/null
+  rm -f "$qml"
+  log "screens back"
+}
+
+case ${1:-} in
+  --restore) restore_lights; exit ;;
+  --dry-run) dry=1; saved=$(mktemp -u "${TMPDIR:-/tmp}/game-blackout-dry-XXXXXX.json"); shift ;;
+esac
+[ $# -gt 0 ] || { echo "usage: game-blackout [--dry-run] COMMAND... | game-blackout --restore" >&2; exit 2; }
+
+cleanup() {
+  overlay_off
+  [ -n "${lights_pid:-}" ] && wait "$lights_pid"
+  restore_lights
+  [ -z "$dry" ] || rm -f "$saved"
+}
+trap cleanup EXIT
+trap 'exit 143' TERM INT HUP
+
+overlay_on
+if [ -n "$dry" ]; then
+  lights_off
+else
+  { restore_lights; lights_off; } &
+  lights_pid=$!
+fi
+log "running $*"
+env "${game_env[@]}" "$@"
+status=$?
+log "$1 exited with $status"
+exit "$status"
