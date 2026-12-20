@@ -124,7 +124,7 @@ namespace Features {
 	}
 }
 
-extern "C" DWORD WINAPI XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pState)
+static DWORD WINAPI XInputGetStateInternal(DWORD dwUserIndex, XINPUT_STATE* pState)
 {
 	if (dwUserIndex == 0)
 	{
@@ -204,7 +204,7 @@ extern "C" DWORD WINAPI XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pState)
 	return ERROR_DEVICE_NOT_CONNECTED;
 }
 
-extern "C" DWORD WINAPI XInputSetState(DWORD dwUserIndex, XINPUT_VIBRATION* pVibration)
+static DWORD WINAPI XInputSetStateInternal(DWORD dwUserIndex, XINPUT_VIBRATION* pVibration)
 {
 	if (dwUserIndex == 0)
 	{
@@ -223,7 +223,7 @@ extern "C" DWORD WINAPI XInputSetState(DWORD dwUserIndex, XINPUT_VIBRATION* pVib
 	return ERROR_DEVICE_NOT_CONNECTED;
 }
 
-extern "C" DWORD WINAPI XInputGetCapabilities(DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES* pCapabilities) 
+static DWORD WINAPI XInputGetCapabilitiesInternal(DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES* pCapabilities)
 {
 	if (dwUserIndex == 0)
 	{
@@ -252,4 +252,50 @@ extern "C" DWORD WINAPI XInputGetCapabilities(DWORD dwUserIndex, DWORD dwFlags, 
 	}
 	if (oXInputGetCapabilities) return oXInputGetCapabilities(dwUserIndex, dwFlags, pCapabilities);
 	return ERROR_DEVICE_NOT_CONNECTED;
+}
+
+extern "C" DWORD WINAPI XInputGetState(DWORD dwUserIndex, XINPUT_STATE* pState)
+{
+	return XInputGetStateInternal(dwUserIndex, pState);
+}
+
+extern "C" DWORD WINAPI XInputSetState(DWORD dwUserIndex, XINPUT_VIBRATION* pVibration)
+{
+	return XInputSetStateInternal(dwUserIndex, pVibration);
+}
+
+extern "C" DWORD WINAPI XInputGetCapabilities(DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES* pCapabilities)
+{
+	return XInputGetCapabilitiesInternal(dwUserIndex, dwFlags, pCapabilities);
+}
+
+void** FindImportSlot(HMODULE hExe, void* pFunction); //dllmain.cpp
+
+namespace Features {
+
+	namespace Input {
+
+		namespace SdlGamepad {
+
+			//Steam's overlay overwrites the start of these exports in every xinput1_3.dll it finds with a
+			//jump to a stub of its own that never calls ours, so the game's imports skip the exports
+			void RedirectImports(HMODULE hExe)
+			{
+				const struct { const char* name; void* pExport; void* pInternal; } kImports[] = {
+					{ "XInputGetState", reinterpret_cast<void*>(&XInputGetState), reinterpret_cast<void*>(&XInputGetStateInternal) },
+					{ "XInputSetState", reinterpret_cast<void*>(&XInputSetState), reinterpret_cast<void*>(&XInputSetStateInternal) },
+					{ "XInputGetCapabilities", reinterpret_cast<void*>(&XInputGetCapabilities), reinterpret_cast<void*>(&XInputGetCapabilitiesInternal) },
+				};
+
+				for (const auto& import : kImports)
+				{
+					void** pSlot = FindImportSlot(hExe, import.pExport);
+					if (pSlot && Utils::WriteBytes(reinterpret_cast<uintptr_t>(pSlot), &import.pInternal, sizeof(import.pInternal)))
+						LOG_INFO("[Features/Input/SdlGamepad]", "Pointed the game's import of %s past the export, at the mod's own code", import.name);
+					else
+						LOG_WARN("[Features/Input/SdlGamepad]", "Couldn't point the game's import of %s past the export, a hook on it can take the controller", import.name);
+				}
+			}
+		}
+	}
 }

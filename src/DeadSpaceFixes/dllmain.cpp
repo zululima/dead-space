@@ -52,6 +52,8 @@ void ApplyPatches()
 
 	Features::Input::SdlGamepad::StartThread();
 
+	Features::Input::SdlGamepad::RedirectImports(hExe);
+
 	Features::Graphics::Supersampling::Apply(hExe);
 
 	Fixes::Physics::Timer::Apply(hExe);

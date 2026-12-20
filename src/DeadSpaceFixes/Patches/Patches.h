@@ -47,6 +47,7 @@ namespace Features {
 	namespace Input {
 		namespace SdlGamepad {
 			void StartThread();
+			void RedirectImports(HMODULE hExe);
 			void Shutdown();
 		}
 	}

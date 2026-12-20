@@ -5,8 +5,10 @@ first three with a DualSense on 2026-12-15 and 2026-12-16 and `ConsoleBrightness
 2026-12-18, while `ConsoleStickRange` was measured off screen on 2026-12-19 with a scripted stick,
 not played, and `ForceAnisotropicFiltering` has only been seen to apply at a start of the game
 there. `BlackOutOtherScreens` was tested off screen there on 2026-12-19, on virtual screens.
-Nothing has been tested on Windows yet. The addresses below are in the Steam build of
-`Dead Space.exe`.
+On Windows, the build of commit c709b66 ran on 2026-12-19, where Steam's overlay kept the
+controller from the mod, as [The XInput functions and Steam's
+overlay](#the-xinput-functions-and-steams-overlay) says. The addresses below are in the Steam build
+of `Dead Space.exe`.
 
 ## `ConsoleFrameRate`: 30 FPS
 
@@ -290,6 +292,27 @@ Nothing has been tested on Windows yet. The addresses below are in the Steam bui
   The capture holds the game's picture before any scaling, so the 1280x720 one is scaled up 2x
   here with a bilinear filter. What a screen or a graphics driver makes of 1280x720 was not
   captured, and can be sharper or softer than this.
+
+## The XInput functions and Steam's overlay
+
+- Not a setting: the mod does this at every start. Steam loads its overlay,
+  `gameoverlayrenderer.dll`, into every game it starts, with the overlay turned on or off. On
+  Windows 11 on 2026-12-19, with the build of commit c709b66, the overlay overwrote the first bytes
+  of `XInputGetState`, `XInputSetState` and `XInputGetCapabilities` in every loaded module named
+  `xinput1_3.dll`, the mod's included, with a jump to code of its own. That code answered
+  `ERROR_DEVICE_NOT_CONNECTED` for slot 0 and never ran the mod's, while the mod's SDL held the
+  DualSense (`SDL_GamepadConnected` returned 1), so the game had no controller.
+- `Dead Space.exe` imports the three functions from `XINPUT1_3.dll` by ordinal. The mod keeps
+  their code in functions of its own, which the exports call, and once SteamStub has decrypted the
+  game's code it points the game's three import slots at those functions, past the overlay's
+  jumps. The log says `Pointed the game's import of XInputGetState past the export, at the mod's
+  own code`, and the same for the other two, or a warning for a slot it could not change.
+- Before this fix the DualSense worked on Windows only with `PatchOutDInput8=0`, through the game's
+  own DirectInput, as [installing.md](installing.md#the-controller-on-windows) says.
+- Tested off screen on 2026-12-20 under Proton with a DualSense: the log had the three lines,
+  `Controller connected: DualSense Wireless Controller` and no warning or error.
+- Not tested: anything on Windows, where the overlay's jumps were seen, so whether the game now
+  gets the controller there is still open.
 
 ## Sources
 
