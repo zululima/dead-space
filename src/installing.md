@@ -1,19 +1,21 @@
 # Installing dead-space
 
 What the mod puts where on a Windows PC, what it changes, how to see that it works and how each
-part comes out again, for a person or a coding agent such as Claude Code. Nothing on this page has
-been run on Windows yet: the settings added here have been tried only on Linux under Proton, as
-[changes.md](changes.md) says. Dead Space has to be closed first. A coding agent that installs the
+part comes out again, for a person or a coding agent such as Claude Code. This page was first run
+on Windows 11 (build 26200) on 2026-12-19, with the build of commit c709b66, where the controller
+needed what [The controller on Windows](#the-controller-on-windows) says. The settings added here
+have been tried on Linux under Proton, as [changes.md](changes.md) says. Dead Space has to be
+closed first. A coding agent that installs the
 mod on a PC checks it afterwards as [AGENTS.md](AGENTS.md) says.
 
 ## The build
 
-There is no release. [src/test-build](test-build) holds the build of commit c709b66 with the
+There is no release. [src/test-build](test-build) holds the build of commit b2190fe with the
 settings below, each file under the folder it goes to. These are the three to install:
 
 | Download | SHA-256 |
 |---|---|
-| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll) | `573ace45c3f655ff3ada5f38f2db7abff9ef6ae3f11dd333598082fc51cab8a2` |
+| [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/xinput1_3.dll) | `2ab74638a759a26878edcbc1980003b86eddc142d77dd5182d4fcba15517395b` |
 | [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Dead%20Space/DeadSpaceFixes.ini) | `9dbabb59122f284f1fc6839d3736c0577490e2f2b9f4d9fa6726f4ee18f55352` |
 | [https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt](https://raw.githubusercontent.com/zululima/dead-space/main/src/test-build/Documents/Electronic%20Arts/Dead%20Space/joypad.txt) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
@@ -82,6 +84,20 @@ before the game makes its window. In exclusive fullscreen, as installed, the gam
 rate from `Window.Hz`, and the mod caps at a fraction of that rate within a second. The rate saved
 in Windows' display settings stays as it was. Nothing else on the PC changes.
 
+## The controller on Windows
+
+On Windows 11 on 2026-12-19, with the build of commit c709b66, Steam's overlay took the mod's
+XInput functions over, as [changes.md](changes.md#the-xinput-functions-and-steams-overlay) says,
+and the game saw no controller. With builds from before the fix there, the DualSense works on
+Windows only with `PatchOutDInput8=0` in `DeadSpaceFixes.ini`: the game then reads it through its
+own DirectInput, past the mod's XInput code, so the mod's stick filter, `FixStickDeadzone=1`, does
+not reach it. The run that worked also had Steam Input off for Dead Space alone, the separate Dead
+Space Complete Input Fix mod off and no `joypad.txt`. Whether the empty `joypad.txt` stops the
+controller there is untested.
+
+The build in [src/test-build](test-build) has the fix, so its `DeadSpaceFixes.ini` keeps
+`PatchOutDInput8=1`. That build has not been run on Windows yet.
+
 ## Checking it
 
 The main menu shows "DeadSpaceFixes Installed!" in its bottom right corner, and with
@@ -94,6 +110,7 @@ minute of play with the controller, these lines show that it works:
 |---|---|
 | `DeadSpaceFixes release build, built` | At each start, with the date and time of the build |
 | `Controller connected:` | When the mod sees the controller, with its name |
+| `Pointed the game's import of` | At each start, once each for `XInputGetState`, `XInputSetState` and `XInputGetCapabilities` |
 | `Capping at` | With `ConsoleFrameRate=1`, such as "Capping at 30.000 FPS, one frame per 4 refreshes of the screen's 120.000 Hz" |
 | `Switched the screen from` | Only when the screen's rate has no whole fraction near 30, such as 144 Hz |
 | `Put the screen back to its own refresh rate` | When the game quits after such a switch |

@@ -14,8 +14,9 @@ install on Windows leaves them out. On Windows the mod's `BlackOutOtherScreens` 
 screens in black, with no lights.
 
 To install the mod on someone's PC, read [installing.md](installing.md) whole: it says what goes
-where, what changes, which log lines show that the mod works and how it comes out again. Nothing in
-it has been run on Windows yet. With Dead Space closed, fetch the three files it names, check each
+where, what changes, which log lines show that the mod works and how it comes out again. It was
+first run on Windows 11 (build 26200) on 2026-12-19, and its section on the controller on Windows
+gives the result. With Dead Space closed, fetch the three files it names, check each
 one's SHA-256, and put the files and settings in place as it describes. Then:
 
 1. Note the screen's refresh rate, then ask the person at the PC before starting the game, and on
