@@ -4,8 +4,9 @@
 
 `src/build-mingw.sh` builds `xinput1_3.dll` on Linux with Docker and llvm-mingw into
 `src/build/xinput1_3.dll`, prints its SHA-256 and exits 0. A rebuilt DLL differs from the one in
-`src/test-build/Dead Space/xinput1_3.dll` by its build time, so that file and the hashes in
-[installing.md](installing.md) change only with a new test build.
+`src/test-build/Dead Space/xinput1_3.dll` by its build time, so that file changes only with a new
+test build, together with the hashes and the commit named in [installing.md](installing.md) and the
+commit and source link at the top of `src/test-build/THIRD-PARTY-NOTICES.txt`.
 
 ## Installing
 
